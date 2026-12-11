@@ -1,3 +1,9 @@
+## [1.10.0-dev.1](https://github.com/WZSE/aapam-patches/compare/v1.9.1...v1.10.0-dev.1) (2026-12-11)
+
+### ✨ New Features
+
+* **jiohotstartv:** add spoof mobile client headers patch ([c4d1def](https://github.com/WZSE/aapam-patches/commit/c4d1def07a82bf8cee6cf51e8d5b138f746755d8))
+
 ## [1.9.1](https://github.com/WZSE/aapam-patches/compare/v1.9.0...v1.9.1) (2026-12-08)
 
 ### 🐛 Bug Fixes
