@@ -22,7 +22,7 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.9.1](https://github.com/WZSE/aapam-patches/releases/tag/v1.9.1)** · `main` · 26 patches across 9 apps
+> **[v1.10.0-dev.1](https://github.com/WZSE/aapam-patches/releases/tag/v1.10.0-dev.1)** · `dev` · 27 patches across 10 apps
 
 | App | Supported Versions | Patches |
 | :--- | :--- | :---: |
@@ -34,6 +34,7 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 | **CRED** | `6.2.1.214`, `6.1.9.205`, `6.1.6.170`, `6.1.4.157`, `6.1.2.144` | 2 |
 | **ZEE5 Android TV** | `5.83.2` | 4 |
 | **Coloring and Learn** | `2.28` | 2 |
+| **JioHotstar Android TV** | `26.11.23.1` | 1 |
 | **Monect PC Link TV** | `8.3.4` | 1 |
 
 <details open>
@@ -132,6 +133,16 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 | :--- | :--- |
 | **Disable ads** | Removes all AdMob ads (banner, interstitial, rewarded, rewarded interstitial, app open) by intercepting the Corona SDK AdMob plugin bridge before any ad is initialised, loaded, or shown. |
 | **Unlock ad-free** | Hooks CoronaRuntime.onWillLoadMain() to execute a Lua bootstrap script that stubs in-app purchases (Tienda.ProductoComprado returning 'S'), hides promo/ad UI buttons, and stubs libads. |
+
+</details>
+
+<details open>
+<summary><b>JioHotstar Android TV</b> — 1 patch (<code>26.11.23.1</code>)</summary>
+<br>
+
+| Patch | Description |
+| :--- | :--- |
+| **Spoof mobile client headers** | Spoofs JioHotstar Android TV network headers (X-HS-Platform, X-HS-App, X-HS-Client, and User-Agent) to identify as the Android mobile client. |
 
 </details>
 
