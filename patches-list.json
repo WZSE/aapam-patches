@@ -1,7 +1,35 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.10.0-dev.2",
+  "version": "1.10.0-dev.3",
   "patches": [
+    {
+      "name": "Aapam Extended Settings",
+      "description": "Adds an Aapam Settings menu inside Help & Settings to toggle patches at runtime.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "in.startv.hotstar",
+          "name": "JioHotstar Android TV",
+          "description": "JioHotstar (Android TV)",
+          "apkFileType": "APKM_REQUIRED",
+          "appIconColor": "#09162B",
+          "signatures": [
+            "b2e6bc0c730b88aaffbd5bf522f792dda5c82f5fb814e5c3688c32670c28681e"
+          ],
+          "targets": [
+            {
+              "version": "26.11.23.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
     {
       "name": "Anti-disappearing media",
       "description": "Keeps view-once and self-destructing media viewable forever; the sender sees them as expired.",
@@ -585,7 +613,7 @@
     },
     {
       "name": "Disable launch sound",
-      "description": "Disables the splash loading sound when opening JioHotstar.",
+      "description": "Mutes the splash loading sound and skips the fixed logo wait so the app opens as soon as startup finishes.",
       "default": true,
       "dependencies": [],
       "compatiblePackages": [
@@ -812,6 +840,34 @@
       "options": []
     },
     {
+      "name": "Multi account support",
+      "description": "Enables automatic multi-account session saving and switching inside Aapam Settings.",
+      "default": false,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "in.startv.hotstar",
+          "name": "JioHotstar Android TV",
+          "description": "JioHotstar (Android TV)",
+          "apkFileType": "APKM_REQUIRED",
+          "appIconColor": "#09162B",
+          "signatures": [
+            "b2e6bc0c730b88aaffbd5bf522f792dda5c82f5fb814e5c3688c32670c28681e"
+          ],
+          "targets": [
+            {
+              "version": "26.11.23.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Override certificate pinning",
       "description": "Adds a network_security_config trusting user CAs (no pin sets) so AdGuard Premium can inspect the app's platform-stack HTTPS. Optional adjunct: Prime Video's ad plane is largely native libcurl, so DNS blocking is the primary tool.",
       "default": true,
@@ -844,6 +900,34 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Pretend as Mobile App",
+      "description": "Makes the Android TV app appear as the mobile app during playback so mobile-only plans work on TV.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "in.startv.hotstar",
+          "name": "JioHotstar Android TV",
+          "description": "JioHotstar (Android TV)",
+          "apkFileType": "APKM_REQUIRED",
+          "appIconColor": "#09162B",
+          "signatures": [
+            "b2e6bc0c730b88aaffbd5bf522f792dda5c82f5fb814e5c3688c32670c28681e"
+          ],
+          "targets": [
+            {
+              "version": "26.11.23.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 21,
               "description": null
             }
           ]
@@ -941,34 +1025,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Special thanks to the original author ajstrick81 for the baseline implementation of these patches."
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Spoof mobile client headers",
-      "description": "Spoofs JioHotstar Android TV network headers (X-HS-Platform, X-HS-App, X-HS-Client, and User-Agent) to identify as the Android mobile client.",
-      "default": true,
-      "dependencies": [],
-      "compatiblePackages": [
-        {
-          "packageName": "in.startv.hotstar",
-          "name": "JioHotstar Android TV",
-          "description": "JioHotstar (Android TV)",
-          "apkFileType": "APKM_REQUIRED",
-          "appIconColor": "#09162B",
-          "signatures": [
-            "b2e6bc0c730b88aaffbd5bf522f792dda5c82f5fb814e5c3688c32670c28681e"
-          ],
-          "targets": [
-            {
-              "version": "26.11.23.1",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 21,
-              "description": null
             }
           ]
         }

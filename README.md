@@ -22,10 +22,11 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.10.0-dev.2](https://github.com/WZSE/aapam-patches/releases/tag/v1.10.0-dev.2)** · `dev` · 30 patches across 10 apps
+> **[v1.10.0-dev.3](https://github.com/WZSE/aapam-patches/releases/tag/v1.10.0-dev.3)** · `dev` · 32 patches across 10 apps
 
 | App | Supported Versions | Patches |
 | :--- | :--- | :---: |
+| **JioHotstar Android TV** | `26.11.23.1` | 6 |
 | **Telegram** | `12.8.3`, `12.10.1` | 1 |
 | **SonyLIV Android TV** | `6.23.1`, `6.29.13` | 5 |
 | **MyGate** | `7.37.0`, `7.38.2` | 2 |
@@ -34,8 +35,22 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 | **CRED** | `6.2.1.214`, `6.1.9.205`, `6.1.6.170`, `6.1.4.157`, `6.1.2.144` | 2 |
 | **ZEE5 Android TV** | `5.83.2` | 4 |
 | **Coloring and Learn** | `2.28` | 2 |
-| **JioHotstar Android TV** | `26.11.23.1` | 4 |
 | **Monect PC Link TV** | `8.3.4` | 1 |
+
+<details open>
+<summary><b>JioHotstar Android TV</b> — 6 patches (<code>26.11.23.1</code>)</summary>
+<br>
+
+| Patch | Description |
+| :--- | :--- |
+| **Aapam Extended Settings** | Adds an Aapam Settings menu inside Help & Settings to toggle patches at runtime. |
+| **Disable launch sound** | Mutes the splash loading sound and skips the fixed logo wait so the app opens as soon as startup finishes. |
+| **Enable debug logs** | Logs Hotstar network routing and CTA rewrite events to logcat under the HotstarNet tag. |
+| **Multi account support** | Enables automatic multi-account session saving and switching inside Aapam Settings. |
+| **Pretend as Mobile App** | Makes the Android TV app appear as the mobile app during playback so mobile-only plans work on TV. |
+| **Remove ads** | Removes pre-roll, mid-roll, live-match, and billboard ads. |
+
+</details>
 
 <details open>
 <summary><b>Telegram</b> — 1 patch (<code>12.8.3</code>, <code>12.10.1</code>)</summary>
@@ -133,19 +148,6 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 | :--- | :--- |
 | **Disable ads** | Removes all AdMob ads (banner, interstitial, rewarded, rewarded interstitial, app open) by intercepting the Corona SDK AdMob plugin bridge before any ad is initialised, loaded, or shown. |
 | **Unlock ad-free** | Hooks CoronaRuntime.onWillLoadMain() to execute a Lua bootstrap script that stubs in-app purchases (Tienda.ProductoComprado returning 'S'), hides promo/ad UI buttons, and stubs libads. |
-
-</details>
-
-<details open>
-<summary><b>JioHotstar Android TV</b> — 4 patches (<code>26.11.23.1</code>)</summary>
-<br>
-
-| Patch | Description |
-| :--- | :--- |
-| **Disable launch sound** | Disables the splash loading sound when opening JioHotstar. |
-| **Enable debug logs** | Logs Hotstar network routing and CTA rewrite events to logcat under the HotstarNet tag. |
-| **Remove ads** | Removes pre-roll, mid-roll, live-match, and billboard ads. |
-| **Spoof mobile client headers** | Spoofs JioHotstar Android TV network headers (X-HS-Platform, X-HS-App, X-HS-Client, and User-Agent) to identify as the Android mobile client. |
 
 </details>
 

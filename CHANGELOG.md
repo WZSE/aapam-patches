@@ -1,3 +1,9 @@
+## [1.10.0-dev.3](https://github.com/WZSE/aapam-patches/compare/v1.10.0-dev.2...v1.10.0-dev.3) (2026-12-14)
+
+### ✨ New Features
+
+* **jiohotstartv:** add Aapam Extended Settings, multi-account switcher, and fast splash ([1721b40](https://github.com/WZSE/aapam-patches/commit/1721b40ed676383b9551e2723755d346bbcefd28))
+
 ## [1.10.0-dev.2](https://github.com/WZSE/aapam-patches/compare/v1.10.0-dev.1...v1.10.0-dev.2) (2026-12-13)
 
 ### 🐛 Bug Fixes
