@@ -15,3 +15,13 @@ internal object SplashSoundPlayFingerprint : Fingerprint(
         classDef.type.startsWith("Lcom/hotstar/feature/splash/")
     },
 )
+
+internal object SplashLogoSetSpeedFingerprint : Fingerprint(
+    definingClass = "Lcom/hotstar/feature/splash/SplashFragment;",
+    filters = listOf(
+        methodCall(
+            definingClass = "Lcom/airbnb/lottie/LottieAnimationView;",
+            name = "setSpeed",
+        ),
+    ),
+)

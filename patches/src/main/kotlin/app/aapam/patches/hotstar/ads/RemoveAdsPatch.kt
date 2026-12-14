@@ -1,8 +1,8 @@
 package app.aapam.patches.hotstar.ads
 
 import app.aapam.patches.hotstar.shared.Constants
-import app.aapam.patches.util.returnEarly
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.mutableClassDefBy
@@ -14,6 +14,8 @@ import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 
+private const val HOTSTAR_SETTINGS =
+    "Lapp/aapam/extension/hotstar/HotstarSettings;"
 private const val AD_BREAK_INTERVENTION_SOURCE =
     "Lcom/hotstar/ui/model/feature/intervention/AdBreakInterventionSource;"
 private const val COROUTINE_SINGLETONS =
@@ -33,22 +35,48 @@ val removeAdsPatch = patch(
     description = "Removes pre-roll, mid-roll, live-match, and billboard ads.",
 ) {
     compatibleWith(Constants.COMPATIBILITY_HOTSTAR_TV)
+    extendWith("extensions/extension.mpe")
 
     execute {
-        AdMetadataConstructorFingerprint.method.addInstructions(
+        AdMetadataConstructorFingerprint.method.addInstructionsWithLabels(
             0,
             """
+                invoke-static {}, $HOTSTAR_SETTINGS->isRemoveAdsEnabled()Z
+                move-result v0
+                if-eqz v0, :skip_ad_meta
                 const/4 p1, 0x1
                 const/4 p2, 0x1
                 const/4 p3, 0x0
                 const/4 p4, 0x0
                 const/4 p5, 0x0
                 const-string p6, ""
+                :skip_ad_meta
+                nop
             """,
         )
 
-        WatchLiveAdsInitDataFingerprint.method.returnEarly()
-        WatchLiveAdsInitSgaiFingerprint.matchOrNull()?.method?.returnEarly()
+        WatchLiveAdsInitDataFingerprint.method.addInstructionsWithLabels(
+            0,
+            """
+                invoke-static {}, $HOTSTAR_SETTINGS->isRemoveAdsEnabled()Z
+                move-result v0
+                if-eqz v0, :skip_live_ads_data
+                return-void
+                :skip_live_ads_data
+                nop
+            """,
+        )
+        WatchLiveAdsInitSgaiFingerprint.matchOrNull()?.method?.addInstructionsWithLabels(
+            0,
+            """
+                invoke-static {}, $HOTSTAR_SETTINGS->isRemoveAdsEnabled()Z
+                move-result v0
+                if-eqz v0, :skip_live_ads_sgai
+                return-void
+                :skip_live_ads_sgai
+                nop
+            """,
+        )
 
         val displayAdMethod = DisplayAdComposableFingerprint.method
         // Locate the boolean billboard-ad gate helper called right before "DisplayAd" without
@@ -69,7 +97,18 @@ val removeAdsPatch = patch(
             if (gateRef != null) {
                 mutableClassDefBy(gateRef.definingClass).methods
                     .first { it.name == gateRef.name && it.parameterTypes == gateRef.parameterTypes }
-                    .returnEarly(false)
+                    .addInstructionsWithLabels(
+                        0,
+                        """
+                            invoke-static {}, $HOTSTAR_SETTINGS->isRemoveAdsEnabled()Z
+                            move-result v0
+                            if-eqz v0, :skip_billboard_gate
+                            const/4 v0, 0x0
+                            return v0
+                            :skip_billboard_gate
+                            nop
+                        """,
+                    )
             }
         }
         // Collapse the billboard container (HideBillBoard(focusDown = true)) instead of leaving a
@@ -83,9 +122,12 @@ val removeAdsPatch = patch(
             it.returnType == "V" && it.parameterTypes == listOf(BILLBOARD_ACTION_BASE)
         }
         if (getVmMethod != null && dispatchMethod != null) {
-            displayAdMethod.addInstructions(
+            displayAdMethod.addInstructionsWithLabels(
                 0,
                 """
+                    invoke-static {}, $HOTSTAR_SETTINGS->isRemoveAdsEnabled()Z
+                    move-result v0
+                    if-eqz v0, :skip_hide_billboard
                     invoke-virtual { p0 }, $BILLBOARD_FRAGMENT->${getVmMethod.name}()$BILLBOARD_VIEW_MODEL
                     move-result-object v0
                     new-instance v1, $HIDE_BILLBOARD_ACTION
@@ -93,18 +135,35 @@ val removeAdsPatch = patch(
                     invoke-direct { v1, v2 }, $HIDE_BILLBOARD_ACTION-><init>(Z)V
                     invoke-virtual { v0, v1 }, $BILLBOARD_VIEW_MODEL->${dispatchMethod.name}($BILLBOARD_ACTION_BASE)V
                     return-void
+                    :skip_hide_billboard
+                    nop
                 """,
             )
         } else {
-            displayAdMethod.returnEarly()
+            displayAdMethod.addInstructionsWithLabels(
+                0,
+                """
+                    invoke-static {}, $HOTSTAR_SETTINGS->isRemoveAdsEnabled()Z
+                    move-result v0
+                    if-eqz v0, :skip_display_ad
+                    return-void
+                    :skip_display_ad
+                    nop
+                """,
+            )
         }
 
-        SgaiPrefetcherGetAdFingerprint.matchOrNull()?.method?.addInstructions(
+        SgaiPrefetcherGetAdFingerprint.matchOrNull()?.method?.addInstructionsWithLabels(
             0,
             """
+                invoke-static {}, $HOTSTAR_SETTINGS->isRemoveAdsEnabled()Z
+                move-result v0
+                if-eqz v0, :skip_sgai_prefetch
                 invoke-static {}, Ljava/util/Collections;->emptyList()Ljava/util/List;
                 move-result-object v0
                 return-object v0
+                :skip_sgai_prefetch
+                nop
             """,
         )
 
@@ -118,19 +177,29 @@ val removeAdsPatch = patch(
             }?.let { (it as ReferenceInstruction).reference as FieldReference }
 
             if (unitField != null) {
-                method.addInstructions(
+                method.addInstructionsWithLabels(
                     0,
                     """
+                        invoke-static {}, $HOTSTAR_SETTINGS->isRemoveAdsEnabled()Z
+                        move-result v0
+                        if-eqz v0, :skip_live_ads_mgr
                         sget-object v0, ${unitField.definingClass}->${unitField.name}:${unitField.type}
                         return-object v0
+                        :skip_live_ads_mgr
+                        nop
                     """,
                 )
             } else {
-                method.addInstructions(
+                method.addInstructionsWithLabels(
                     0,
                     """
+                        invoke-static {}, $HOTSTAR_SETTINGS->isRemoveAdsEnabled()Z
+                        move-result v0
+                        if-eqz v0, :skip_live_ads_mgr
                         const/4 v0, 0x0
                         return-object v0
+                        :skip_live_ads_mgr
+                        nop
                     """,
                 )
             }
@@ -150,7 +219,7 @@ val removeAdsPatch = patch(
                 cuePoints.addInstructions(
                     resultIndex + 1,
                     """
-                        invoke-static {}, Ljava/util/Collections;->emptyList()Ljava/util/List;
+                        invoke-static { v$listRegister }, $HOTSTAR_SETTINGS->maybeEmptyList(Ljava/util/List;)Ljava/util/List;
                         move-result-object v$listRegister
                     """,
                 )
