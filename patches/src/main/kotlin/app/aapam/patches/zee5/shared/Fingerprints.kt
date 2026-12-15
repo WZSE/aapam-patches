@@ -87,3 +87,20 @@ internal object MediaSourceFactoryFingerprint : Fingerprint(
         methodCall(name = "setServerSideAdInsertionMediaSourceFactory"),
     ),
 )
+
+// PlayerViewModel.access$checkMarker(this, positionMs, durationMs) evaluates
+// PlayerTimelineActions markers (including end-credits / Up Next triggers).
+internal object CheckMarkerFingerprint : Fingerprint(
+    isStatic = true,
+    returnType = "V",
+    filters = listOf(
+        string("Zee5PlayBackCM"),
+        methodCall(name = "isEndCredits"),
+        string("markerFound:", StringComparisonType.STARTS_WITH),
+    ),
+    custom = { method, _ ->
+        method.parameterTypes.size == 3 &&
+            method.parameterTypes[1].toString() == "J" &&
+            method.parameterTypes[2].toString() == "J"
+    },
+)
