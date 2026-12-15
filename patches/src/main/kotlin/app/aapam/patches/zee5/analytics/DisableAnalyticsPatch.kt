@@ -1,14 +1,14 @@
 package app.aapam.patches.zee5.analytics
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.instructions
-import app.morphe.patcher.patch.patch
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import app.aapam.patches.zee5.shared.AnalyticsTrackEventFingerprint
 import app.aapam.patches.zee5.shared.CleverTapInitFingerprint
 import app.aapam.patches.zee5.shared.Constants
 import app.aapam.patches.zee5.shared.FirebaseInitFingerprint
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.methodCall
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.findInstructionIndicesReversedOrThrow
+import app.morphe.patcher.util.returnEarly
 
 @Suppress("unused")
 val disableAnalyticsPatch = patch(
@@ -22,27 +22,19 @@ val disableAnalyticsPatch = patch(
 
     execute {
         // Short-circuit central analytics dispatch.
-        AnalyticsTrackEventFingerprint.method.addInstructions(
-            0,
-            "return-void",
-        )
+        AnalyticsTrackEventFingerprint.method.returnEarly()
 
         // Prevent CleverTap SDK initialization.
-        CleverTapInitFingerprint.method.addInstructions(
-            0,
-            "return-void",
-        )
+        CleverTapInitFingerprint.method.returnEarly()
 
         // Prevent Firebase Analytics initialization while keeping the super
         // constructor call intact so the ART verifier accepts the constructor.
+        // findInstructionIndicesReversedOrThrow returns descending order, so
+        // last() is the first <init> call (super.<init>()).
         val firebaseInit = FirebaseInitFingerprint.method
-        val superCallIndex = firebaseInit.instructions.indexOfFirst { ins ->
-            (ins as? ReferenceInstruction)?.reference is MethodReference &&
-                (ins.reference as MethodReference).name == "<init>"
-        }
-        check(superCallIndex >= 0) {
-            "Could not locate super constructor call in DefaultFirebaseAnalytics.<init>"
-        }
+        val superCallIndex = firebaseInit
+            .findInstructionIndicesReversedOrThrow(methodCall(name = "<init>"))
+            .last()
         firebaseInit.addInstructions(superCallIndex + 1, "return-void\n")
     }
 }
