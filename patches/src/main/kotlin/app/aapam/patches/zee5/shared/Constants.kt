@@ -21,6 +21,10 @@ object Constants {
                 version = "5.83.2",
                 minSdk = 23,
             ),
+            AppTarget(
+                version = "5.92.4",
+                minSdk = 23,
+            ),
         ),
     )
 }
