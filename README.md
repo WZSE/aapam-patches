@@ -22,7 +22,7 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.12.0-dev.1](https://github.com/WZSE/aapam-patches/releases/tag/v1.12.0-dev.1)** · `dev` · 33 patches across 11 apps
+> **[v1.12.0](https://github.com/WZSE/aapam-patches/releases/tag/v1.12.0)** · `main` · 33 patches across 11 apps
 
 | App | Supported Versions | Patches |
 | :--- | :--- | :---: |
