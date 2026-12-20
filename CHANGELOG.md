@@ -1,3 +1,9 @@
+## [1.12.1-dev.1](https://github.com/WZSE/aapam-patches/compare/v1.12.0...v1.12.1-dev.1) (2026-12-20)
+
+### 🐛 Bug Fixes
+
+* **jiohotstartv:** block pause banner ads ([706ec9d](https://github.com/WZSE/aapam-patches/commit/706ec9d3c73cddda81878bd6c16e9481278529a9))
+
 ## [1.12.0](https://github.com/WZSE/aapam-patches/compare/v1.11.0...v1.12.0) (2026-12-19)
 
 ### ✨ New Features
