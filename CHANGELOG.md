@@ -1,3 +1,9 @@
+## [1.12.1-dev.2](https://github.com/WZSE/aapam-patches/compare/v1.12.1-dev.1...v1.12.1-dev.2) (2026-12-20)
+
+### 🐛 Bug Fixes
+
+* **jiohotstartv:** support ads patch changes in v26.12.07.0 ([4be438e](https://github.com/WZSE/aapam-patches/commit/4be438e354addbeb20809c7a17a70819c746e742))
+
 ## [1.12.1-dev.1](https://github.com/WZSE/aapam-patches/compare/v1.12.0...v1.12.1-dev.1) (2026-12-20)
 
 ### 🐛 Bug Fixes
