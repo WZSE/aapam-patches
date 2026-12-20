@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-20T16:13:48",
-  "description": "## [1.12.1-dev.2](https://github.com/WZSE/aapam-patches/compare/v1.12.1-dev.1...v1.12.1-dev.2) (2026-12-20)\n\n### 🐛 Bug Fixes\n\n* **jiohotstartv:** support ads patch changes in v26.12.07.0 ([4be438e](https://github.com/WZSE/aapam-patches/commit/4be438e354addbeb20809c7a17a70819c746e742))",
-  "download_url": "https://github.com/WZSE/aapam-patches/releases/download/v1.12.1-dev.2/patches-1.12.1-dev.2.mpp",
+  "created_at": "2026-12-20T17:05:12",
+  "description": "## [1.12.1-dev.3](https://github.com/WZSE/aapam-patches/compare/v1.12.1-dev.2...v1.12.1-dev.3) (2026-12-20)\n\n### 🐛 Bug Fixes\n\n* **jiohotstartv:** preserve extended settings focus ([72f6cc2](https://github.com/WZSE/aapam-patches/commit/72f6cc27bfff0d0994a59cc1a37310174cb4cd18))",
+  "download_url": "https://github.com/WZSE/aapam-patches/releases/download/v1.12.1-dev.3/patches-1.12.1-dev.3.mpp",
   "signature_download_url": "",
-  "version": "1.12.1-dev.2"
+  "version": "1.12.1-dev.3"
 }

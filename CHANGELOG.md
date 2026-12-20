@@ -1,3 +1,9 @@
+## [1.12.1-dev.3](https://github.com/WZSE/aapam-patches/compare/v1.12.1-dev.2...v1.12.1-dev.3) (2026-12-20)
+
+### 🐛 Bug Fixes
+
+* **jiohotstartv:** preserve extended settings focus ([72f6cc2](https://github.com/WZSE/aapam-patches/commit/72f6cc27bfff0d0994a59cc1a37310174cb4cd18))
+
 ## [1.12.1-dev.2](https://github.com/WZSE/aapam-patches/compare/v1.12.1-dev.1...v1.12.1-dev.2) (2026-12-20)
 
 ### 🐛 Bug Fixes
