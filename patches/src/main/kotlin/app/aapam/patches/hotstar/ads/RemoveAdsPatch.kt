@@ -37,22 +37,23 @@ val removeAdsPatch = patch(
     extendWith("extensions/extension.mpe")
 
     execute {
-        AdMetadataConstructorFingerprint.method.addInstructions(
-            0,
-            """
-                invoke-static {}, $HOTSTAR_SETTINGS->isRemoveAdsEnabled()Z
-                move-result v0
-                if-eqz v0, :skip_ad_meta
-                const/4 p1, 0x1
-                const/4 p2, 0x1
-                const/4 p3, 0x0
-                const/4 p4, 0x0
-                const/4 p5, 0x0
-                const-string p6, ""
-                :skip_ad_meta
-                nop
-            """,
-        )
+        val adMetaCtor = AdMetadataConstructorFingerprint.method
+        val adMetaOverrides = buildString {
+            appendLine("invoke-static {}, $HOTSTAR_SETTINGS->isRemoveAdsEnabled()Z")
+            appendLine("move-result v0")
+            appendLine("if-eqz v0, :skip_ad_meta")
+            adMetaCtor.parameterTypes.forEachIndexed { idx, type ->
+                val p = idx + 1
+                when {
+                    idx < 2 && type == "Z" -> appendLine("const/4 p$p, 0x1")
+                    idx < 5 && type == "Z" -> appendLine("const/4 p$p, 0x0")
+                    type == "Ljava/lang/String;" -> appendLine("const-string p$p, \"\"")
+                }
+            }
+            appendLine(":skip_ad_meta")
+            append("nop")
+        }
+        adMetaCtor.addInstructions(0, adMetaOverrides)
 
         WatchLiveAdsInitDataFingerprint.method.addInstructions(
             0,
