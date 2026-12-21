@@ -1,3 +1,9 @@
+## [1.12.1-dev.4](https://github.com/WZSE/aapam-patches/compare/v1.12.1-dev.3...v1.12.1-dev.4) (2026-12-21)
+
+### 🐛 Bug Fixes
+
+* **jiohotstartv:** potential fix for incorrect title playing on mobile only accounts ([6e32ab1](https://github.com/WZSE/aapam-patches/commit/6e32ab1e3a88a917af8ba1e0fd557a20851c0cca))
+
 ## [1.12.1-dev.3](https://github.com/WZSE/aapam-patches/compare/v1.12.1-dev.2...v1.12.1-dev.3) (2026-12-20)
 
 ### 🐛 Bug Fixes
