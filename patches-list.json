@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.12.1",
+  "version": "1.13.0-dev.1",
   "patches": [
     {
       "name": "Aapam Extended Settings",
@@ -458,6 +458,41 @@
               "version": "2.28",
               "versionCodes": null,
               "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable ads",
+      "description": "Disables ads and upgrade prompts, removes Meta Audience Network's DEX payload, and strips Meta/Yandex ad SDK manifest components.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.hb.dialer.free",
+          "name": "True Phone Dialer & Contacts",
+          "description": "True Phone Dialer & Contacts",
+          "apkFileType": null,
+          "appIconColor": "#2196F3",
+          "signatures": [
+            "864270e26967543a5ef1922087c2576c12ba42c68cc9990e11d8f7f83b06992f"
+          ],
+          "targets": [
+            {
+              "version": "2.0.24",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
               "minSdk": 23,
               "description": null
             }

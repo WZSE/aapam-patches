@@ -1,3 +1,9 @@
+## [1.13.0-dev.1](https://github.com/WZSE/aapam-patches/compare/v1.12.1...v1.13.0-dev.1) (2026-12-22)
+
+### ✨ New Features
+
+* **truephone:** add disable ads patch and strip ad SDK payloads ([419035d](https://github.com/WZSE/aapam-patches/commit/419035dbc081f9e39d03f6f9830e5bd0112e4f4b))
+
 ## [1.12.1](https://github.com/WZSE/aapam-patches/compare/v1.12.0...v1.12.1) (2026-12-21)
 
 ### 🐛 Bug Fixes
