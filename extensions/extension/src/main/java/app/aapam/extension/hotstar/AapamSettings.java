@@ -6,7 +6,7 @@ import android.content.SharedPreferences;
 /**
  * SharedPreferences-backed settings store for JioHotstar TV patches.
  */
-public final class HotstarSettings {
+public final class AapamSettings {
 
     public static final String PREFS_NAME = "aapam_hotstar_prefs";
 
@@ -14,6 +14,9 @@ public final class HotstarSettings {
     public static final String KEY_REMOVE_ADS = "remove_ads";
     public static final String KEY_DISABLE_LAUNCH_SOUND = "disable_launch_sound";
     public static final String KEY_DEBUG_LOGS = "debug_logs";
+    public static final String KEY_HIDE_4K_BADGE = "hide_4k_badge";
+
+    private static volatile boolean hide4kBadgePatchEnabled = false;
 
     private static volatile Context appContext;
     private static volatile SharedPreferences prefs;
@@ -48,6 +51,13 @@ public final class HotstarSettings {
             "Enable debug logs",
             "Prints HotstarNet diagnostic logs to logcat.",
             false,
+            null
+        ),
+        HIDE_4K_BADGE(
+            KEY_HIDE_4K_BADGE,
+            "Hide 4K badge",
+            "Hides the permanent ASLI 4K logo during playback to reduce OLED burn-in.",
+            true,
             null
         );
 
@@ -88,7 +98,7 @@ public final class HotstarSettings {
         }
     }
 
-    private HotstarSettings() {
+    private AapamSettings() {
     }
 
     /**
@@ -184,6 +194,21 @@ public final class HotstarSettings {
 
     public static boolean isDebugLogsEnabled() {
         return getBoolean(Toggle.DEBUG_LOGS);
+    }
+
+    /**
+     * Overridden to {@code return true} at patch time by the "Hide 4K badge" patch.
+     */
+    public static boolean isHide4kBadgePatchEnabled() {
+        return hide4kBadgePatchEnabled;
+    }
+
+    public static boolean isHide4kBadgeEnabled() {
+        return isHide4kBadgePatchEnabled() && getBoolean(Toggle.HIDE_4K_BADGE);
+    }
+
+    public static int filter4kBadgeVisibility(int visibility) {
+        return isHide4kBadgeEnabled() ? android.view.View.GONE : visibility;
     }
 
     /**
