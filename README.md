@@ -22,17 +22,18 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.13.0-dev.1](https://github.com/WZSE/aapam-patches/releases/tag/v1.13.0-dev.1)** · `dev` · 34 patches across 12 apps
+> **[v1.13.0-dev.2](https://github.com/WZSE/aapam-patches/releases/tag/v1.13.0-dev.2)** · `dev` · 36 patches across 13 apps
 
 | App | Supported Versions | Patches |
 | :--- | :--- | :---: |
-| **JioHotstar Android TV** | `26.11.23.1`, `26.12.07.0` | 6 |
+| **JioHotstar Android TV** | `26.11.23.1`, `26.12.07.0` | 7 |
 | **Telegram** | `12.8.3`, `12.10.1` | 1 |
 | **SonyLIV Android TV** | `6.23.1`, `6.29.13` | 5 |
 | **MyGate** | `7.37.0`, `7.38.2` | 2 |
 | **Prime Video Android TV** | `6.23.23+v15.5.0.70-armv7a`, `6.24.5+v16.0.0.231-allAbis`, `6.24.8+v16.0.0.361-allAbis` | 7 |
 | **INDmoney** | `9.9.92` | 2 |
 | **CRED** | `6.2.1.214`, `6.1.9.205`, `6.1.6.170`, `6.1.4.157`, `6.1.2.144` | 2 |
+| **CheQ** | `5.2.9` | 1 |
 | **Coloring and Learn** | `2.28` | 2 |
 | **True Phone Dialer & Contacts** | `2.0.24` | 1 |
 | **ZEE5 Android TV** | `5.83.2`, `5.92.4` | 3 |
@@ -40,7 +41,7 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 | **Monect PC Link TV** | `8.3.4` | 1 |
 
 <details open>
-<summary><b>JioHotstar Android TV</b> — 6 patches (<code>26.11.23.1</code>, <code>26.12.07.0</code>)</summary>
+<summary><b>JioHotstar Android TV</b> — 7 patches (<code>26.11.23.1</code>, <code>26.12.07.0</code>)</summary>
 <br>
 
 | Patch | Description |
@@ -48,6 +49,7 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 | **Aapam Extended Settings** | Adds an Aapam Settings menu inside Help & Settings to toggle patches at runtime. |
 | **Disable launch sound** | Mutes the splash loading sound and skips the fixed logo wait so the app opens as soon as startup finishes. |
 | **Enable debug logs** | Logs Hotstar network routing and CTA rewrite events to logcat under the HotstarNet tag. |
+| **Hide 4K badge** | Hides the permanent ASLI 4K logo during playback to reduce OLED burn-in risk. |
 | **Multi account support** | Enables automatic multi-account session saving and switching inside Aapam Settings. |
 | **Pretend as Mobile App** | Makes the Android TV app appear as the mobile app during playback so mobile-only plans work on TV. |
 | **Remove ads** | Removes pre-roll, mid-roll, live-match, and billboard ads. |
@@ -126,6 +128,16 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 | :--- | :--- |
 | **Disable CRED Protect** | Suppresses CRED Protect consent prompts before they open, forces CP consent shown status to true, strips card CP nudge banners, and blocks gmail.readonly OAuth with clean cancellation callbacks. |
 | **Disable Spying & Security Checks** | Removes other app querying & root checks, for NFC support check the our readme file. |
+
+</details>
+
+<details open>
+<summary><b>CheQ</b> — 1 patch (<code>5.2.9</code>)</summary>
+<br>
+
+| Patch | Description | Options |
+| :--- | :--- | :--- |
+| **Disable Spying & Security Checks** | Removes RootBeer, installed-app spying (QUERY_ALL_PACKAGES & package probing), Developer Options alert, and App-Shield RASP monitoring (UI/input spying, screenshot blocking, and blocking threat dialogs). | • Asset DEX Key + IV (hex) |
 
 </details>
 
