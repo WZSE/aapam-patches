@@ -22,7 +22,7 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.13.0](https://github.com/WZSE/aapam-patches/releases/tag/v1.13.0)** · `main` · 36 patches across 13 apps
+> **[v1.14.0-dev.1](https://github.com/WZSE/aapam-patches/releases/tag/v1.14.0-dev.1)** · `dev` · 37 patches across 13 apps
 
 | App | Supported Versions | Patches |
 | :--- | :--- | :---: |
@@ -32,7 +32,7 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 | **MyGate** | `7.37.0`, `7.38.2` | 2 |
 | **Prime Video Android TV** | `6.23.23+v15.5.0.70-armv7a`, `6.24.5+v16.0.0.231-allAbis`, `6.24.8+v16.0.0.361-allAbis` | 7 |
 | **INDmoney** | `9.9.92` | 2 |
-| **CRED** | `6.2.1.214`, `6.1.9.205`, `6.1.6.170`, `6.1.4.157`, `6.1.2.144` | 2 |
+| **CRED** | `6.2.4.228`, `6.2.1.214`, `6.1.9.205`, `6.1.6.170`, `6.1.4.157`, `6.1.2.144` | 3 |
 | **CheQ** | `5.2.9` | 1 |
 | **Coloring and Learn** | `2.28` | 2 |
 | **True Phone Dialer & Contacts** | `2.0.24` | 1 |
@@ -121,13 +121,14 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 </details>
 
 <details open>
-<summary><b>CRED</b> — 2 patches (5 versions)</summary>
+<summary><b>CRED</b> — 3 patches (6 versions)</summary>
 <br>
 
-| Patch | Description |
-| :--- | :--- |
-| **Disable CRED Protect** | Suppresses CRED Protect consent prompts before they open, forces CP consent shown status to true, strips card CP nudge banners, and blocks gmail.readonly OAuth with clean cancellation callbacks. |
-| **Disable Spying & Security Checks** | Removes other app querying & root checks, for NFC support check the our readme file. |
+| Patch | Description | Options |
+| :--- | :--- | :--- |
+| **Disable CRED Protect** | Suppresses CRED Protect consent prompts before they open, forces CP consent shown status to true, strips card CP nudge banners, and blocks gmail.readonly OAuth with clean cancellation callbacks. |  |
+| **Disable Spying & Security Checks** | Removes other app querying & root checks, for NFC support check the our readme file. |  |
+| **Spoof Contacts** | Returns spoofed contacts to CRED even when Contacts permission is granted, so flows requiring contacts keep working without exposing your real address book. | • Spoofed contacts |
 
 </details>
 

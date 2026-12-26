@@ -1,3 +1,9 @@
+## [1.14.0-dev.1](https://github.com/WZSE/aapam-patches/compare/v1.13.0...v1.14.0-dev.1) (2026-12-26)
+
+### ✨ New Features
+
+* **cred:** add Spoof Contacts patch with custom contacts support ([a87cf0c](https://github.com/WZSE/aapam-patches/commit/a87cf0cfb994eeeb687aab64b4387cca4b287eb0))
+
 ## [1.13.0](https://github.com/WZSE/aapam-patches/compare/v1.12.1...v1.13.0) (2026-12-25)
 
 ### ✨ New Features
