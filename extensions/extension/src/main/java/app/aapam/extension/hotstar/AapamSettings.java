@@ -16,9 +16,11 @@ public final class AapamSettings {
     public static final String KEY_DEBUG_LOGS = "debug_logs";
     public static final String KEY_HIDE_4K_BADGE = "hide_4k_badge";
     public static final String KEY_HIDE_LIVE_VIEW_COUNTER = "hide_live_view_counter";
+    public static final String KEY_HIDE_LIVE_BRAND_BADGE = "hide_live_brand_badge";
 
     private static volatile boolean hide4kBadgePatchEnabled = false;
     private static volatile boolean hideLiveViewCounterPatchEnabled = false;
+    private static volatile boolean hideLiveBrandBadgePatchEnabled = false;
 
     private static final java.util.WeakHashMap<Object, java.lang.ref.WeakReference<android.view.View>>
         CONCURRENCY_VIEWS = new java.util.WeakHashMap<Object, java.lang.ref.WeakReference<android.view.View>>();
@@ -32,10 +34,16 @@ public final class AapamSettings {
         "live_logo_concurrency_text",
         "live_logo_views_text"
     };
+    private static final String[] BRAND_VIEW_IDS = new String[] {
+        "live_logo_image",
+        "live_logo_display_image",
+        "live_logo_display_text"
+    };
     private static final String[] SEPARATOR_VIEW_IDS = new String[] {
         "dot_separator",
         "live_logo_divider"
     };
+    private static final String CONCURRENCY_CONTAINER_ID = "live_logo_concurrency_layout";
 
     private static volatile Context appContext;
     private static volatile SharedPreferences prefs;
@@ -83,6 +91,13 @@ public final class AapamSettings {
             KEY_HIDE_LIVE_VIEW_COUNTER,
             "Hide live view counter",
             "Hides the live viewer count (e.g. Views) during live matches.",
+            true,
+            null
+        ),
+        HIDE_LIVE_BRAND_BADGE(
+            KEY_HIDE_LIVE_BRAND_BADGE,
+            "Hide live brand badge",
+            "Hides the JioHotstar and LIVE logo overlay during live matches.",
             true,
             null
         );
@@ -249,6 +264,17 @@ public final class AapamSettings {
     }
 
     /**
+     * Overridden to {@code return true} at patch time by the "Hide live brand badge" patch.
+     */
+    public static boolean isHideLiveBrandBadgePatchEnabled() {
+        return hideLiveBrandBadgePatchEnabled;
+    }
+
+    public static boolean isHideLiveBrandBadgeEnabled() {
+        return isHideLiveBrandBadgePatchEnabled() && getBoolean(Toggle.HIDE_LIVE_BRAND_BADGE);
+    }
+
+    /**
      * Associates a {@code PlayerConcurrencyUiView} delegate instance with its owning root view.
      */
     public static void registerConcurrencyView(Object delegate, android.view.View root) {
@@ -261,11 +287,16 @@ public final class AapamSettings {
     }
 
     /**
-     * Applies the live view counter visibility override after the player updates
-     * {@code PlayerConcurrencyUiView}.
+     * Applies the live view counter and live brand badge visibility overrides after the player
+     * updates {@code PlayerConcurrencyUiView}.
      */
     public static void applyConcurrencyVisibility(Object delegate) {
-        if (!isHideLiveViewCounterEnabled() || delegate == null) {
+        boolean hideCounter = isHideLiveViewCounterEnabled();
+        boolean hideBrand = isHideLiveBrandBadgeEnabled();
+        if (!hideCounter && !hideBrand) {
+            return;
+        }
+        if (delegate == null) {
             return;
         }
         android.view.View root = null;
@@ -279,8 +310,18 @@ public final class AapamSettings {
             return;
         }
         try {
-            for (int i = 0; i < COUNTER_VIEW_IDS.length; i++) {
-                hideByIdName(root, COUNTER_VIEW_IDS[i]);
+            if (hideCounter && hideBrand) {
+                hideByIdName(root, CONCURRENCY_CONTAINER_ID);
+            }
+            if (hideCounter) {
+                for (int i = 0; i < COUNTER_VIEW_IDS.length; i++) {
+                    hideByIdName(root, COUNTER_VIEW_IDS[i]);
+                }
+            }
+            if (hideBrand) {
+                for (int i = 0; i < BRAND_VIEW_IDS.length; i++) {
+                    hideByIdName(root, BRAND_VIEW_IDS[i]);
+                }
             }
             for (int i = 0; i < SEPARATOR_VIEW_IDS.length; i++) {
                 hideByIdName(root, SEPARATOR_VIEW_IDS[i]);

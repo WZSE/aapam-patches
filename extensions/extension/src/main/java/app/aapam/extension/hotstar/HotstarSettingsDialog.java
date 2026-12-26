@@ -407,6 +407,9 @@ public final class HotstarSettingsDialog {
             if (toggles[i] == AapamSettings.Toggle.HIDE_LIVE_VIEW_COUNTER && !AapamSettings.isHideLiveViewCounterPatchEnabled()) {
                 continue;
             }
+            if (toggles[i] == AapamSettings.Toggle.HIDE_LIVE_BRAND_BADGE && !AapamSettings.isHideLiveBrandBadgePatchEnabled()) {
+                continue;
+            }
             View row = buildToggleRow(context, toggles[i]);
             row.setId(View.generateViewId());
             LinearLayout.LayoutParams rowParams = new LinearLayout.LayoutParams(
