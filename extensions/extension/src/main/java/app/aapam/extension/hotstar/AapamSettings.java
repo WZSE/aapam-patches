@@ -15,8 +15,27 @@ public final class AapamSettings {
     public static final String KEY_DISABLE_LAUNCH_SOUND = "disable_launch_sound";
     public static final String KEY_DEBUG_LOGS = "debug_logs";
     public static final String KEY_HIDE_4K_BADGE = "hide_4k_badge";
+    public static final String KEY_HIDE_LIVE_VIEW_COUNTER = "hide_live_view_counter";
 
     private static volatile boolean hide4kBadgePatchEnabled = false;
+    private static volatile boolean hideLiveViewCounterPatchEnabled = false;
+
+    private static final java.util.WeakHashMap<Object, java.lang.ref.WeakReference<android.view.View>>
+        CONCURRENCY_VIEWS = new java.util.WeakHashMap<Object, java.lang.ref.WeakReference<android.view.View>>();
+    private static final java.util.HashMap<String, Integer> VIEW_ID_CACHE =
+        new java.util.HashMap<String, Integer>();
+
+    private static final String[] COUNTER_VIEW_IDS = new String[] {
+        "concurrency_only_layout",
+        "concurrency_layout",
+        "layout_concurrency_views",
+        "live_logo_concurrency_text",
+        "live_logo_views_text"
+    };
+    private static final String[] SEPARATOR_VIEW_IDS = new String[] {
+        "dot_separator",
+        "live_logo_divider"
+    };
 
     private static volatile Context appContext;
     private static volatile SharedPreferences prefs;
@@ -57,6 +76,13 @@ public final class AapamSettings {
             KEY_HIDE_4K_BADGE,
             "Hide 4K badge",
             "Hides the permanent ASLI 4K logo during playback to reduce OLED burn-in.",
+            true,
+            null
+        ),
+        HIDE_LIVE_VIEW_COUNTER(
+            KEY_HIDE_LIVE_VIEW_COUNTER,
+            "Hide live view counter",
+            "Hides the live viewer count (e.g. Views) during live matches.",
             true,
             null
         );
@@ -209,6 +235,90 @@ public final class AapamSettings {
 
     public static int filter4kBadgeVisibility(int visibility) {
         return isHide4kBadgeEnabled() ? android.view.View.GONE : visibility;
+    }
+
+    /**
+     * Overridden to {@code return true} at patch time by the "Hide live view counter" patch.
+     */
+    public static boolean isHideLiveViewCounterPatchEnabled() {
+        return hideLiveViewCounterPatchEnabled;
+    }
+
+    public static boolean isHideLiveViewCounterEnabled() {
+        return isHideLiveViewCounterPatchEnabled() && getBoolean(Toggle.HIDE_LIVE_VIEW_COUNTER);
+    }
+
+    /**
+     * Associates a {@code PlayerConcurrencyUiView} delegate instance with its owning root view.
+     */
+    public static void registerConcurrencyView(Object delegate, android.view.View root) {
+        if (delegate == null || root == null) {
+            return;
+        }
+        synchronized (CONCURRENCY_VIEWS) {
+            CONCURRENCY_VIEWS.put(delegate, new java.lang.ref.WeakReference<android.view.View>(root));
+        }
+    }
+
+    /**
+     * Applies the live view counter visibility override after the player updates
+     * {@code PlayerConcurrencyUiView}.
+     */
+    public static void applyConcurrencyVisibility(Object delegate) {
+        if (!isHideLiveViewCounterEnabled() || delegate == null) {
+            return;
+        }
+        android.view.View root = null;
+        synchronized (CONCURRENCY_VIEWS) {
+            java.lang.ref.WeakReference<android.view.View> ref = CONCURRENCY_VIEWS.get(delegate);
+            if (ref != null) {
+                root = ref.get();
+            }
+        }
+        if (root == null) {
+            return;
+        }
+        try {
+            for (int i = 0; i < COUNTER_VIEW_IDS.length; i++) {
+                hideByIdName(root, COUNTER_VIEW_IDS[i]);
+            }
+            for (int i = 0; i < SEPARATOR_VIEW_IDS.length; i++) {
+                hideByIdName(root, SEPARATOR_VIEW_IDS[i]);
+            }
+        } catch (Throwable t) {
+            logDebug("[Concurrency] applyConcurrencyVisibility failed: " + t.getMessage());
+        }
+    }
+
+    private static void hideByIdName(android.view.View root, String idName) {
+        int id = resolveViewId(root, idName);
+        if (id == 0) {
+            return;
+        }
+        android.view.View target = root.findViewById(id);
+        if (target != null && target.getVisibility() != android.view.View.GONE) {
+            target.setVisibility(android.view.View.GONE);
+        }
+    }
+
+    private static int resolveViewId(android.view.View root, String idName) {
+        synchronized (VIEW_ID_CACHE) {
+            Integer cached = VIEW_ID_CACHE.get(idName);
+            if (cached != null) {
+                return cached.intValue();
+            }
+        }
+        android.content.Context ctx = root.getContext();
+        if (ctx == null) {
+            return 0;
+        }
+        int id = ctx.getResources().getIdentifier(idName, "id", ctx.getPackageName());
+        if (id != 0) {
+            synchronized (VIEW_ID_CACHE) {
+                VIEW_ID_CACHE.put(idName, Integer.valueOf(id));
+            }
+        }
+        return id;
     }
 
     /**
