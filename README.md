@@ -22,11 +22,11 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.14.0-dev.1](https://github.com/WZSE/aapam-patches/releases/tag/v1.14.0-dev.1)** · `dev` · 37 patches across 13 apps
+> **[v1.14.0-dev.2](https://github.com/WZSE/aapam-patches/releases/tag/v1.14.0-dev.2)** · `dev` · 39 patches across 13 apps
 
 | App | Supported Versions | Patches |
 | :--- | :--- | :---: |
-| **JioHotstar Android TV** | `26.11.23.1`, `26.12.07.0` | 7 |
+| **JioHotstar Android TV** | `26.11.23.1`, `26.12.07.0` | 9 |
 | **Telegram** | `12.8.3`, `12.10.1` | 1 |
 | **SonyLIV Android TV** | `6.23.1`, `6.29.13` | 5 |
 | **MyGate** | `7.37.0`, `7.38.2` | 2 |
@@ -41,7 +41,7 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 | **Monect PC Link TV** | `8.3.4` | 1 |
 
 <details open>
-<summary><b>JioHotstar Android TV</b> — 7 patches (<code>26.11.23.1</code>, <code>26.12.07.0</code>)</summary>
+<summary><b>JioHotstar Android TV</b> — 9 patches (<code>26.11.23.1</code>, <code>26.12.07.0</code>)</summary>
 <br>
 
 | Patch | Description |
@@ -50,6 +50,8 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 | **Disable launch sound** | Mutes the splash loading sound and skips the fixed logo wait so the app opens as soon as startup finishes. |
 | **Enable debug logs** | Logs Hotstar network routing and CTA rewrite events to logcat under the HotstarNet tag. |
 | **Hide 4K badge** | Hides the permanent ASLI 4K logo during playback to reduce OLED burn-in risk. |
+| **Hide live brand badge** | Hides the JioHotstar and LIVE logo overlay during live matches. |
+| **Hide live view counter** | Hides the live viewer count (e.g. Views) during live matches. |
 | **Multi account support** | Enables automatic multi-account session saving and switching inside Aapam Settings. |
 | **Pretend as Mobile App** | Makes the Android TV app appear as the mobile app during playback so mobile-only plans work on TV. |
 | **Remove ads** | Removes pre-roll, mid-roll, live-match, and billboard ads. |

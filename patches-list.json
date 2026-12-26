@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.14.0-dev.1",
+  "version": "1.14.0-dev.2",
   "patches": [
     {
       "name": "Aapam Extended Settings",
@@ -899,7 +899,77 @@
     {
       "name": "Hide 4K badge",
       "description": "Hides the permanent ASLI 4K logo during playback to reduce OLED burn-in risk.",
-      "default": false,
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "in.startv.hotstar",
+          "name": "JioHotstar Android TV",
+          "description": "JioHotstar (Android TV)",
+          "apkFileType": "APKM_REQUIRED",
+          "appIconColor": "#09162B",
+          "signatures": [
+            "b2e6bc0c730b88aaffbd5bf522f792dda5c82f5fb814e5c3688c32670c28681e"
+          ],
+          "targets": [
+            {
+              "version": "26.11.23.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            },
+            {
+              "version": "26.12.07.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide live brand badge",
+      "description": "Hides the JioHotstar and LIVE logo overlay during live matches.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "in.startv.hotstar",
+          "name": "JioHotstar Android TV",
+          "description": "JioHotstar (Android TV)",
+          "apkFileType": "APKM_REQUIRED",
+          "appIconColor": "#09162B",
+          "signatures": [
+            "b2e6bc0c730b88aaffbd5bf522f792dda5c82f5fb814e5c3688c32670c28681e"
+          ],
+          "targets": [
+            {
+              "version": "26.11.23.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            },
+            {
+              "version": "26.12.07.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide live view counter",
+      "description": "Hides the live viewer count (e.g. Views) during live matches.",
+      "default": true,
       "dependencies": [],
       "compatiblePackages": [
         {
