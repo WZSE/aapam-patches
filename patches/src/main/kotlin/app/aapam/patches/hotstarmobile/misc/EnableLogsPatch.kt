@@ -1,9 +1,9 @@
 package app.aapam.patches.hotstarmobile.misc
 
 import app.aapam.patches.hotstarmobile.shared.Constants
-import app.aapam.patches.util.returnEarly
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
 
 private const val MOBILE_LOG_CLASS = "Lapp/aapam/extension/hotstarmobile/MobileLog;"
 

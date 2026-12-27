@@ -1,11 +1,15 @@
 package app.aapam.patches.hotstarmobile.ads
 
 import app.aapam.patches.hotstarmobile.shared.Constants
+import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.classDefForEach
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.p0Register
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction22c
+import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction35c
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
@@ -13,6 +17,8 @@ import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
+import com.android.tools.smali.dexlib2.immutable.reference.ImmutableFieldReference
+import com.android.tools.smali.dexlib2.immutable.reference.ImmutableMethodReference
 
 private const val AUTO_MUTE_HELPER = "Lapp/aapam/extension/hotstarmobile/AdAutoMuteHelper;"
 private const val MAIN_ACTIVITY = "Lcom/hotstar/MainActivity;"
@@ -37,16 +43,38 @@ val autoMuteLiveAdsPatch = patch(
         val mainActivity = mutableClassDefBy(MAIN_ACTIVITY)
         mainActivity.methods.firstOrNull {
             it.name == "onResume" && it.parameterTypes.isEmpty()
-        }?.addInstructions(
-            0,
-            "invoke-static { p0 }, $AUTO_MUTE_HELPER->setActivity(Landroid/app/Activity;)V",
-        )
+        }?.let { method ->
+            method.addInstruction(
+                0,
+                BuilderInstruction35c(
+                    Opcode.INVOKE_STATIC,
+                    1,
+                    method.p0Register,
+                    0,
+                    0,
+                    0,
+                    0,
+                    ImmutableMethodReference(AUTO_MUTE_HELPER, "setActivity", listOf("Landroid/app/Activity;"), "V"),
+                ),
+            )
+        }
         mainActivity.methods.firstOrNull {
             it.name == "onStop" && it.parameterTypes.isEmpty()
-        }?.addInstructions(
-            0,
-            "invoke-static { p0 }, $AUTO_MUTE_HELPER->clearActivity(Landroid/app/Activity;)V",
-        )
+        }?.let { method ->
+            method.addInstruction(
+                0,
+                BuilderInstruction35c(
+                    Opcode.INVOKE_STATIC,
+                    1,
+                    method.p0Register,
+                    0,
+                    0,
+                    0,
+                    0,
+                    ImmutableMethodReference(AUTO_MUTE_HELPER, "clearActivity", listOf("Landroid/app/Activity;"), "V"),
+                ),
+            )
+        }
 
         var hookedCount = 0
         classDefForEach { classDef ->
@@ -121,10 +149,29 @@ val autoMuteLiveAdsPatch = patch(
                 if (deadNumReg <= 15 && wrapperReg <= 15 && tagReg <= 15 && posHiReg <= 15) {
                     method.addInstructions(
                         moveLongIdx + 1,
-                        """
-                            iget-object v$deadNumReg, v$wrapperReg, ${exoFieldRef.definingClass}->${exoFieldRef.name}:${exoFieldRef.type}
-                            invoke-static { v$deadNumReg, v$tagReg, v$posLoReg, v$posHiReg }, $AUTO_MUTE_HELPER->onHlsTagAt(Ljava/lang/Object;Ljava/lang/String;J)V
-                        """,
+                        listOf(
+                            BuilderInstruction22c(
+                                Opcode.IGET_OBJECT,
+                                deadNumReg,
+                                wrapperReg,
+                                ImmutableFieldReference(exoFieldRef.definingClass, exoFieldRef.name, exoFieldRef.type),
+                            ),
+                            BuilderInstruction35c(
+                                Opcode.INVOKE_STATIC,
+                                4,
+                                deadNumReg,
+                                tagReg,
+                                posLoReg,
+                                posHiReg,
+                                0,
+                                ImmutableMethodReference(
+                                    AUTO_MUTE_HELPER,
+                                    "onHlsTagAt",
+                                    listOf("Ljava/lang/Object;", "Ljava/lang/String;", "J"),
+                                    "V",
+                                ),
+                            ),
+                        ),
                     )
                     hookedCount++
                 }

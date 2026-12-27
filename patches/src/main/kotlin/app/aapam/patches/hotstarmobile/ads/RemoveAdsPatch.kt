@@ -1,18 +1,28 @@
 package app.aapam.patches.hotstarmobile.ads
 
 import app.aapam.patches.hotstarmobile.shared.Constants
-import app.aapam.patches.util.returnEarly
+import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.p0Register
+import app.morphe.patcher.util.returnEarly
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction11n
+import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction11x
+import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction21c
+import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction35c
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
+import com.android.tools.smali.dexlib2.immutable.reference.ImmutableFieldReference
+import com.android.tools.smali.dexlib2.immutable.reference.ImmutableMethodReference
+import com.android.tools.smali.dexlib2.immutable.reference.ImmutableStringReference
+import com.android.tools.smali.dexlib2.immutable.reference.ImmutableTypeReference
 
 private const val AD_BREAK_INTERVENTION_SOURCE =
     "Lcom/hotstar/ui/model/feature/intervention/AdBreakInterventionSource;"
@@ -53,18 +63,22 @@ val removeMobileAdsPatch = patch(
     execute {
         // 1. Force AdMetadata flags to disable pre-roll/mid-roll and clear ssaiTag/userSegment.
         val adMetaCtor = MobileAdMetadataConstructorFingerprint.method
-        val adMetaOverrides = buildString {
+        val adMetaP0 = adMetaCtor.p0Register
+        val adMetaOverrides = buildList {
             adMetaCtor.parameterTypes.forEachIndexed { idx, type ->
-                val p = idx + 1
+                val p = adMetaP0 + idx + 1
                 when {
-                    idx < 2 && type == "Z" -> appendLine("const/4 p$p, 0x1")
-                    idx < 5 && type == "Z" -> appendLine("const/4 p$p, 0x0")
-                    type == "Ljava/lang/String;" -> appendLine("const-string p$p, \"\"")
+                    idx < 2 && type == "Z" -> add(BuilderInstruction11n(Opcode.CONST_4, p, 1))
+                    idx < 5 && type == "Z" -> add(BuilderInstruction11n(Opcode.CONST_4, p, 0))
+                    type == "Ljava/lang/String;" -> add(
+                        BuilderInstruction21c(Opcode.CONST_STRING, p, ImmutableStringReference("")),
+                    )
                 }
             }
-            append("nop")
         }
-        adMetaCtor.addInstructions(0, adMetaOverrides)
+        if (adMetaOverrides.isNotEmpty()) {
+            adMetaCtor.addInstructions(0, adMetaOverrides)
+        }
 
         // 2. Skip live-ad and SGAI initialization in WatchLiveAdsViewModel.
         MobileWatchLiveAdsInitDataFingerprint.method.returnEarly()
@@ -81,10 +95,14 @@ val removeMobileAdsPatch = patch(
                 if (unitField != null) {
                     method.addInstructions(
                         0,
-                        """
-                            sget-object v0, ${unitField.definingClass}->${unitField.name}:${unitField.type}
-                            return-object v0
-                        """,
+                        listOf(
+                            BuilderInstruction21c(
+                                Opcode.SGET_OBJECT,
+                                0,
+                                ImmutableFieldReference(unitField.definingClass, unitField.name, unitField.type),
+                            ),
+                            BuilderInstruction11x(Opcode.RETURN_OBJECT, 0),
+                        ),
                     )
                 }
             }
@@ -96,14 +114,54 @@ val removeMobileAdsPatch = patch(
             if (failureCtor != null) {
                 method.addInstructions(
                     0,
-                    """
-                        new-instance v0, ${failureCtor.definingClass}
-                        new-instance v1, Ljava/lang/IllegalStateException;
-                        const-string v2, "SGAI ad fetch disabled"
-                        invoke-direct { v1, v2 }, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
-                        invoke-direct { v0, v1 }, ${failureCtor.definingClass}-><init>(Ljava/lang/Exception;)V
-                        return-object v0
-                    """,
+                    listOf(
+                        BuilderInstruction21c(
+                            Opcode.NEW_INSTANCE,
+                            0,
+                            ImmutableTypeReference(failureCtor.definingClass),
+                        ),
+                        BuilderInstruction21c(
+                            Opcode.NEW_INSTANCE,
+                            1,
+                            ImmutableTypeReference("Ljava/lang/IllegalStateException;"),
+                        ),
+                        BuilderInstruction21c(
+                            Opcode.CONST_STRING,
+                            2,
+                            ImmutableStringReference("SGAI ad fetch disabled"),
+                        ),
+                        BuilderInstruction35c(
+                            Opcode.INVOKE_DIRECT,
+                            2,
+                            1,
+                            2,
+                            0,
+                            0,
+                            0,
+                            ImmutableMethodReference(
+                                "Ljava/lang/IllegalStateException;",
+                                "<init>",
+                                listOf("Ljava/lang/String;"),
+                                "V",
+                            ),
+                        ),
+                        BuilderInstruction35c(
+                            Opcode.INVOKE_DIRECT,
+                            2,
+                            0,
+                            1,
+                            0,
+                            0,
+                            0,
+                            ImmutableMethodReference(
+                                failureCtor.definingClass,
+                                "<init>",
+                                listOf("Ljava/lang/Exception;"),
+                                "V",
+                            ),
+                        ),
+                        BuilderInstruction11x(Opcode.RETURN_OBJECT, 0),
+                    ),
                 )
             }
         }
@@ -122,10 +180,9 @@ val removeMobileAdsPatch = patch(
         }
 
         // 6. Bypass SGAI client-side HLS manifest tailoring by returning the raw InputStream (p2).
-        MobileSgaiManifestTailorFingerprint.matchOrNull()?.method?.addInstructions(
-            0,
-            "return-object p2",
-        )
+        MobileSgaiManifestTailorFingerprint.matchOrNull()?.method?.let { method ->
+            method.addInstruction(0, BuilderInstruction11x(Opcode.RETURN_OBJECT, method.p0Register + 2))
+        }
 
         // 7. Replace ad-break cue points list with an empty list.
         val cuePoints = MobileAdCuePointsConverterFingerprint.matchOrNull()?.method ?: return@execute
@@ -141,10 +198,24 @@ val removeMobileAdsPatch = patch(
                 val listRegister = cuePoints.getInstruction<OneRegisterInstruction>(resultIndex).registerA
                 cuePoints.addInstructions(
                     resultIndex + 1,
-                    """
-                        invoke-static {}, Ljava/util/Collections;->emptyList()Ljava/util/List;
-                        move-result-object v$listRegister
-                    """,
+                    listOf(
+                        BuilderInstruction35c(
+                            Opcode.INVOKE_STATIC,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            ImmutableMethodReference(
+                                "Ljava/util/Collections;",
+                                "emptyList",
+                                emptyList(),
+                                "Ljava/util/List;",
+                            ),
+                        ),
+                        BuilderInstruction11x(Opcode.MOVE_RESULT_OBJECT, listRegister),
+                    ),
                 )
             }
         }

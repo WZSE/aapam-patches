@@ -8,12 +8,19 @@ import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.classDefForEach
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.p0Register
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction11n
+import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction21c
+import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction21s
+import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction22x
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
+import com.android.tools.smali.dexlib2.immutable.reference.ImmutableFieldReference
+import com.android.tools.smali.dexlib2.immutable.reference.ImmutableStringReference
 
 private const val WATCH_CONFIG_PROTO = "Lcom/hotstar/ui/model/feature/watch/WatchConfig;"
 
@@ -58,7 +65,12 @@ val hideMobileLiveBrandBadgePatch = patch(
                 }
                 for (moveIdx in sites.asReversed()) {
                     val reg = method.getInstruction<OneRegisterInstruction>(moveIdx).registerA
-                    method.replaceInstruction(moveIdx, "const/4 v$reg, 0x0")
+                    val zeroInsn = if (reg < 16) {
+                        BuilderInstruction11n(Opcode.CONST_4, reg, 0)
+                    } else {
+                        BuilderInstruction21s(Opcode.CONST_16, reg, 0)
+                    }
+                    method.replaceInstruction(moveIdx, zeroInsn)
                 }
             }
         }
@@ -73,13 +85,14 @@ val hideMobileLiveBrandBadgePatch = patch(
                 it.parameterTypes[7] == "Lcom/hotstar/bff/models/common/BffIllustration;"
         } ?: error("BffLiveInfo constructor not found in ${liveInfoClass.type}")
 
+        val ctorP0 = liveInfoCtor.p0Register
         liveInfoCtor.addInstructions(
             0,
-            """
-                const-string p1, ""
-                const/4 v0, 0x0
-                move-object/from16 p8, v0
-            """,
+            listOf(
+                BuilderInstruction21c(Opcode.CONST_STRING, ctorP0 + 1, ImmutableStringReference("")),
+                BuilderInstruction11n(Opcode.CONST_4, 0, 0),
+                BuilderInstruction22x(Opcode.MOVE_OBJECT_FROM16, ctorP0 + 8, 0),
+            ),
         )
 
         // 3. Force liveLogo enum arg to its default/none constant in the live-logo Compose widgets.
@@ -105,24 +118,34 @@ val hideMobileLiveBrandBadgePatch = patch(
                     val ref = (insn as ReferenceInstruction).reference as? FieldReference ?: return@firstNotNullOfOrNull null
                     if (ref.definingClass == liveLogoType && ref.type == liveLogoType) ref else null
                 } ?: continue
-                val patchInsns = buildString {
-                    appendLine("sget-object p0, ${defaultEnumField.definingClass}->${defaultEnumField.name}:${defaultEnumField.type}")
+                val p0 = method.p0Register
+                val patchInsns = buildList {
+                    add(
+                        BuilderInstruction21c(
+                            Opcode.SGET_OBJECT,
+                            p0,
+                            ImmutableFieldReference(
+                                defaultEnumField.definingClass,
+                                defaultEnumField.name,
+                                defaultEnumField.type,
+                            ),
+                        ),
+                    )
                     if ("{concurrency}" in strings && "{views}" in strings) {
                         // JioHotstar variant: p4 = liveDisplayText, p5 = statusBadge
                         if (method.parameterTypes.size >= 5 && method.parameterTypes[4] == "Ljava/lang/String;") {
-                            appendLine("const-string p4, \"\"")
+                            add(BuilderInstruction21c(Opcode.CONST_STRING, p0 + 4, ImmutableStringReference("")))
                         }
                         if (method.parameterTypes.size >= 6 &&
                             method.parameterTypes[5] == "Lcom/hotstar/bff/models/common/BffIllustration;"
                         ) {
-                            appendLine("const/4 v0, 0x0")
-                            appendLine("move-object/from16 p5, v0")
+                            add(BuilderInstruction11n(Opcode.CONST_4, 0, 0))
+                            add(BuilderInstruction22x(Opcode.MOVE_OBJECT_FROM16, p0 + 5, 0))
                         }
                     } else if (method.parameterTypes.size >= 3 && method.parameterTypes[2] == "Ljava/lang/String;") {
                         // Standard variant: p2 = liveDisplayText
-                        appendLine("const-string p2, \"\"")
+                        add(BuilderInstruction21c(Opcode.CONST_STRING, p0 + 2, ImmutableStringReference("")))
                     }
-                    append("nop")
                 }
                 method.addInstructions(0, patchInsns)
             }
