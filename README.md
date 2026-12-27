@@ -22,11 +22,11 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.15.0-dev.2](https://github.com/WZSE/aapam-patches/releases/tag/v1.15.0-dev.2)** · `dev` · 41 patches across 13 apps
+> **[v1.15.0-dev.3](https://github.com/WZSE/aapam-patches/releases/tag/v1.15.0-dev.3)** · `dev` · 41 patches across 13 apps
 
 | App | Supported Versions | Patches |
 | :--- | :--- | :---: |
-| **JioHotstar Android TV** | `26.11.23.1`, `26.12.07.0`, `26.12.07.1` | 12 |
+| **JioHotstar** | `26.11.23.1`, `26.12.07.0`, `26.12.07.1` | 12 |
 | **Telegram** | `12.8.3`, `12.10.1` | 1 |
 | **SonyLIV Android TV** | `6.23.1`, `6.29.13` | 5 |
 | **Prime Video Android TV** | `6.23.23+v15.5.0.70-armv7a`, `6.24.5+v16.0.0.231-allAbis`, `6.24.8+v16.0.0.361-allAbis` | 7 |
@@ -41,23 +41,23 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 | **Coloring and Learn** | Any | 1 |
 
 <details open>
-<summary><b>JioHotstar Android TV</b> — 12 patches (3 versions)</summary>
+<summary><b>JioHotstar</b> — 12 patches (3 versions)</summary>
 <br>
 
 | Patch | Description | Versions |
 | :--- | :--- | :--- |
-| **Aapam Extended Settings** | Adds an Aapam Settings menu inside Help & Settings to toggle patches at runtime. | `26.11.23.1`, `26.12.07.0` |
-| **Auto-mute live ads** | Automatically mutes audio during live #EXT-X-CUE-OUT commercial breaks. | `26.12.07.1` |
+| **Aapam Extended Settings** | Adds an Aapam Settings menu inside Help & Settings to turn patches on or off. | `26.11.23.1`, `26.12.07.0` |
+| **Auto-mute live ads** | Automatically mutes and dims the screen during live ad breaks. Tap to unmute anytime. | `26.12.07.1` |
 | **Disable launch sound** | Mutes the splash loading sound and skips the fixed logo wait so the app opens as soon as startup finishes. | `26.11.23.1`, `26.12.07.0` |
-| **Enable debug logs** | Logs Hotstar network routing and CTA rewrite events to logcat under the HotstarNet tag. | `26.11.23.1`, `26.12.07.0` |
-| **Enable logs** | Logs JioHotstar mobile patch diagnostics (HotstarMute, HotstarTabs) to logcat. | `26.12.07.1` |
+| **Enable debug logs** | Enables diagnostic logs for troubleshooting TV patches. | `26.11.23.1`, `26.12.07.0` |
+| **Enable logs** | Enables diagnostic logs for troubleshooting mobile patches. | `26.12.07.1` |
 | **Hide 4K badge** | Hides the permanent ASLI 4K logo during playback to reduce OLED burn-in risk. | `26.11.23.1`, `26.12.07.0` |
-| **Hide live ad tabs** | Hides sponsored WebView tabs and partner pills (such as Order Food) during live matches. | `26.12.07.1` |
-| **Hide live brand badge** | Hides the JioHotstar and LIVE logo overlay during live matches. | All |
-| **Hide live view counter** | Hides the live viewer count (e.g. Views) during live matches. | All |
-| **Multi account support** | Enables automatic multi-account session saving and switching inside Aapam Settings. | `26.11.23.1`, `26.12.07.0` |
+| **Hide live ad tabs** | Hides sponsored tabs and buttons (like Order Food and Shop) during live matches. | `26.12.07.1` |
+| **Hide live brand badge** | Hides the JioHotstar and LIVE logo overlay during live matches on Android TV. | All |
+| **Hide live view counter** | Hides the live viewer count during live matches on Android TV. | All |
+| **Multi account support** | Lets you save and switch between multiple accounts inside Aapam Settings. | `26.11.23.1`, `26.12.07.0` |
 | **Pretend as Mobile App** | Makes the Android TV app appear as the mobile app during playback so mobile-only plans work on TV. | `26.11.23.1`, `26.12.07.0` |
-| **Remove ads** | Removes pre-roll, mid-roll, live-match, and billboard ads. | All |
+| **Remove ads** | Removes video, live-match, and home-screen banner ads. | All |
 
 </details>
 

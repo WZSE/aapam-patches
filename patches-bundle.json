@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-27T17:46:14",
-  "description": "## [1.15.0-dev.2](https://github.com/WZSE/aapam-patches/compare/v1.15.0-dev.1...v1.15.0-dev.2) (2026-12-27)\n\n### ✨ New Features\n\n* **jiohotstar:** add auto-mute live ads patch ([39a3444](https://github.com/WZSE/aapam-patches/commit/39a3444c51e033c4e7650c7fccd5a64329e71307))\n* **jiohotstar:** add enable logs patch ([371ca8b](https://github.com/WZSE/aapam-patches/commit/371ca8b8e623f2d0ab8faf04bcc2cd4615f116b5))\n* **jiohotstar:** add hide live ad tabs patch ([15c0c4d](https://github.com/WZSE/aapam-patches/commit/15c0c4d2bf4ca3316776a059b55f38585055530e))\n* **jiohotstar:** add hide live brand badge patch ([c933930](https://github.com/WZSE/aapam-patches/commit/c9339309182296d2835e73d209f5427ba3a584ff))\n* **jiohotstar:** add hide live view counter patch ([5cc669d](https://github.com/WZSE/aapam-patches/commit/5cc669de33fd0a3ba2a1a0c8f1c1d4817f62cefe))\n* **jiohotstar:** add remove ads patch ([c5b467c](https://github.com/WZSE/aapam-patches/commit/c5b467c3904b8b6a04b8d2f7c39c9bbb04e2f768))",
-  "download_url": "https://github.com/WZSE/aapam-patches/releases/download/v1.15.0-dev.2/patches-1.15.0-dev.2.mpp",
+  "created_at": "2026-12-27T18:59:42",
+  "description": "## [1.15.0-dev.3](https://github.com/WZSE/aapam-patches/compare/v1.15.0-dev.2...v1.15.0-dev.3) (2026-12-27)\n\n### ✨ New Features\n\n* **jiohotstar:** group TV and mobile patches and simplify descriptions ([b1aca7b](https://github.com/WZSE/aapam-patches/commit/b1aca7b7ad51b1c7170c85ac88b215bd3dec6d81))",
+  "download_url": "https://github.com/WZSE/aapam-patches/releases/download/v1.15.0-dev.3/patches-1.15.0-dev.3.mpp",
   "signature_download_url": "",
-  "version": "1.15.0-dev.2"
+  "version": "1.15.0-dev.3"
 }

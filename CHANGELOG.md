@@ -1,3 +1,9 @@
+## [1.15.0-dev.3](https://github.com/WZSE/aapam-patches/compare/v1.15.0-dev.2...v1.15.0-dev.3) (2026-12-27)
+
+### ✨ New Features
+
+* **jiohotstar:** group TV and mobile patches and simplify descriptions ([b1aca7b](https://github.com/WZSE/aapam-patches/commit/b1aca7b7ad51b1c7170c85ac88b215bd3dec6d81))
+
 ## [1.15.0-dev.2](https://github.com/WZSE/aapam-patches/compare/v1.15.0-dev.1...v1.15.0-dev.2) (2026-12-27)
 
 ### ✨ New Features
