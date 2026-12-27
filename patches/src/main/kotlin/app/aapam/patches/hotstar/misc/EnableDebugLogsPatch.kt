@@ -10,10 +10,11 @@ private const val HEADER_SPOOF_HELPER_TYPE = "Lapp/aapam/extension/hotstar/Heade
 @Suppress("unused")
 val enableDebugLogsPatch = patch(
     name = "Enable debug logs",
-    description = "Logs Hotstar network routing and CTA rewrite events to logcat under the HotstarNet tag.",
+    description = "Enables diagnostic logs for troubleshooting TV patches.",
     default = false,
 ) {
     compatibleWith(Constants.COMPATIBILITY_HOTSTAR_TV)
+    category("Android TV")
     extendWith("extensions/extension.mpe")
 
     execute {

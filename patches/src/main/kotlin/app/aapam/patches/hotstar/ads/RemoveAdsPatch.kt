@@ -31,9 +31,10 @@ private const val HIDE_BILLBOARD_ACTION =
 @Suppress("unused")
 val removeAdsPatch = patch(
     name = "Remove ads",
-    description = "Removes pre-roll, mid-roll, live-match, and billboard ads.",
+    description = "Removes video, live-match, and home-screen banner ads.",
 ) {
     compatibleWith(Constants.COMPATIBILITY_HOTSTAR_TV)
+    category("Android TV")
     extendWith("extensions/extension.mpe")
 
     execute {

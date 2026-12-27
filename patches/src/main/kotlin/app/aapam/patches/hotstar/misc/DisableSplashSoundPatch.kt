@@ -17,6 +17,7 @@ val disableSplashSoundPatch = patch(
     description = "Mutes the splash loading sound and skips the fixed logo wait so the app opens as soon as startup finishes.",
 ) {
     compatibleWith(Constants.COMPATIBILITY_HOTSTAR_TV)
+    category("Android TV")
     extendWith("extensions/extension.mpe")
 
     execute {

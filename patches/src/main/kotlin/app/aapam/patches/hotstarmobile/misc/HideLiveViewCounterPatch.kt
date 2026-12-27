@@ -28,10 +28,11 @@ private object MobileCompactConcurrencyComposableFingerprint : Fingerprint(
 @Suppress("unused")
 val hideMobileLiveViewCounterPatch = patch(
     name = "Hide live view counter",
-    description = "Hides the live viewer count (e.g. Views) during live matches.",
+    description = "Hides the live viewer count during live matches on mobile.",
     default = true,
 ) {
     compatibleWith(Constants.COMPATIBILITY_HOTSTAR_MOBILE)
+    category("Mobile")
 
     execute {
         // 1. Clear concurrency/views text and pattern fields in BffLiveInfo.<init>

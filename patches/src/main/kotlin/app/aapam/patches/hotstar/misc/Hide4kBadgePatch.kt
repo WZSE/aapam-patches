@@ -24,6 +24,7 @@ val hide4kBadgePatch = patch(
     default = true,
 ) {
     compatibleWith(Constants.COMPATIBILITY_HOTSTAR_TV)
+    category("Android TV")
     extendWith("extensions/extension.mpe")
 
     execute {

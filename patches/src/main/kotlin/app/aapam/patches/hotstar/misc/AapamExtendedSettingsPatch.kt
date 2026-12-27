@@ -22,9 +22,10 @@ private const val HOTSTAR_SETTINGS_DIALOG_TYPE = "Lapp/aapam/extension/hotstar/H
 @Suppress("unused")
 val helpSettingsMenuPatch = patch(
     name = "Aapam Extended Settings",
-    description = "Adds an Aapam Settings menu inside Help & Settings to toggle patches at runtime.",
+    description = "Adds an Aapam Settings menu inside Help & Settings to turn patches on or off.",
 ) {
     compatibleWith(Constants.COMPATIBILITY_HOTSTAR_TV)
+    category("Android TV")
     extendWith("extensions/extension.mpe")
 
     execute {

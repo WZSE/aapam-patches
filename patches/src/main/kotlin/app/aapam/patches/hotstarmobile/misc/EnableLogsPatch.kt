@@ -10,10 +10,11 @@ private const val MOBILE_LOG_CLASS = "Lapp/aapam/extension/hotstarmobile/MobileL
 @Suppress("unused")
 val enableMobileLogsPatch = patch(
     name = "Enable logs",
-    description = "Logs JioHotstar mobile patch diagnostics (HotstarMute, HotstarTabs) to logcat.",
+    description = "Enables diagnostic logs for troubleshooting mobile patches.",
     default = false,
 ) {
     compatibleWith(Constants.COMPATIBILITY_HOTSTAR_MOBILE)
+    category("Mobile")
     extendWith("extensions/extension.mpe")
 
     execute {

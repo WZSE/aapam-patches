@@ -13,10 +13,11 @@ private const val TAB_FILTER_HELPER =
 @Suppress("unused")
 val hideMobileLiveAdTabsPatch = patch(
     name = "Hide live ad tabs",
-    description = "Hides sponsored WebView tabs and partner pills (such as Order Food) during live matches.",
+    description = "Hides sponsored tabs and buttons (like Order Food and Shop) during live matches.",
     default = true,
 ) {
     compatibleWith(Constants.COMPATIBILITY_HOTSTAR_MOBILE)
+    category("Mobile")
     extendWith("extensions/extension.mpe")
 
     execute {

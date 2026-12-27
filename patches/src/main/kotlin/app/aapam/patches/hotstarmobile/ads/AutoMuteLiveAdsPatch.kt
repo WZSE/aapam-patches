@@ -26,10 +26,11 @@ private val SUPPORTED_PLAYER_TYPES = setOf(
 @Suppress("unused")
 val autoMuteLiveAdsPatch = patch(
     name = "Auto-mute live ads",
-    description = "Automatically mutes audio during live #EXT-X-CUE-OUT commercial breaks.",
+    description = "Automatically mutes and dims the screen during live ad breaks. Tap to unmute anytime.",
     default = true,
 ) {
     compatibleWith(Constants.COMPATIBILITY_HOTSTAR_MOBILE)
+    category("Mobile")
     extendWith("extensions/extension.mpe")
 
     execute {

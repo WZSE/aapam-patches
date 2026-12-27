@@ -27,10 +27,11 @@ private object MobileLiveInfoBrandToStringFingerprint : Fingerprint(
 @Suppress("unused")
 val hideMobileLiveBrandBadgePatch = patch(
     name = "Hide live brand badge",
-    description = "Hides the JioHotstar and LIVE logo overlay during live matches.",
+    description = "Hides the JioHotstar and LIVE logo overlay during live matches on mobile.",
     default = true,
 ) {
     compatibleWith(Constants.COMPATIBILITY_HOTSTAR_MOBILE)
+    category("Mobile")
 
     execute {
         // 1. Force WatchConfig.getLiveLogoEnabled() callers to receive false.

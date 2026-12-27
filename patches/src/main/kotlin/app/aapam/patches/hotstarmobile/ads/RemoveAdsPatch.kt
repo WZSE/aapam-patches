@@ -45,9 +45,10 @@ private fun com.android.tools.smali.dexlib2.iface.Method.findFailureWrapperCtor(
 @Suppress("unused")
 val removeMobileAdsPatch = patch(
     name = "Remove ads",
-    description = "Removes pre-roll, mid-roll, live-match, SGAI, and display ads.",
+    description = "Removes video, live-match, and banner ads across the app.",
 ) {
     compatibleWith(Constants.COMPATIBILITY_HOTSTAR_MOBILE)
+    category("Mobile")
 
     execute {
         // 1. Force AdMetadata flags to disable pre-roll/mid-roll and clear ssaiTag/userSegment.

@@ -63,6 +63,7 @@ val spoofMobileClientPatch = patch(
     description = "Makes the Android TV app appear as the mobile app during playback so mobile-only plans work on TV.",
 ) {
     compatibleWith(Constants.COMPATIBILITY_HOTSTAR_TV)
+    category("Android TV")
     extendWith("extensions/extension.mpe")
 
     execute {

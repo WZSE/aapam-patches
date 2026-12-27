@@ -75,10 +75,11 @@ internal fun hookPlayerConcurrencyUiView() {
 @Suppress("unused")
 val hideLiveViewCounterPatch = patch(
     name = "Hide live view counter",
-    description = "Hides the live viewer count (e.g. Views) during live matches.",
+    description = "Hides the live viewer count during live matches on Android TV.",
     default = true,
 ) {
     compatibleWith(Constants.COMPATIBILITY_HOTSTAR_TV)
+    category("Android TV")
     extendWith("extensions/extension.mpe")
 
     execute {

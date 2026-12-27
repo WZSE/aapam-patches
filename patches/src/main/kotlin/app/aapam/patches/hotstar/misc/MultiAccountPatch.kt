@@ -16,10 +16,11 @@ private const val HOTSTAR_SETTINGS_DIALOG_TYPE = "Lapp/aapam/extension/hotstar/H
 @Suppress("unused")
 val multiAccountPatch = patch(
     name = "Multi account support",
-    description = "Enables automatic multi-account session saving and switching inside Aapam Settings.",
+    description = "Lets you save and switch between multiple accounts inside Aapam Settings.",
     default = false,
 ) {
     compatibleWith(Constants.COMPATIBILITY_HOTSTAR_TV)
+    category("Android TV")
     extendWith("extensions/extension.mpe")
 
     execute {
