@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.14.0",
+  "version": "1.15.0-dev.1",
   "patches": [
     {
       "name": "Aapam Extended Settings",
@@ -143,39 +143,6 @@
       "options": []
     },
     {
-      "name": "Block Flutter Ads",
-      "description": "Removes home feed advertisements and sponsored community notice cards.",
-      "default": true,
-      "dependencies": [],
-      "compatiblePackages": [
-        {
-          "packageName": "com.mygate.user",
-          "name": "MyGate",
-          "description": "MyGate Community & Security App",
-          "apkFileType": "XAPK",
-          "appIconColor": "#00A0E3",
-          "signatures": null,
-          "targets": [
-            {
-              "version": "7.37.0",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 24,
-              "description": null
-            },
-            {
-              "version": "7.38.2",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 24,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Bundle native ad-strip hook",
       "description": "Packages the Prime Video libignite interception library for this APK's ABIs.",
       "default": true,
@@ -275,6 +242,39 @@
       "options": []
     },
     {
+      "name": "Default to Dashboard Tab",
+      "description": "Always opens the Home dashboard on launch instead of the CheQ Credit Card (AU) application tab.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.cheq.retail",
+          "name": "CheQ",
+          "description": "CheQ: Credit Card Bill Payment & UPI",
+          "apkFileType": "APKM_REQUIRED",
+          "appIconColor": "#000000",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "5.2.9",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Disable App Inventory Tracking",
       "description": "Prevents INDmoney from querying installed applications, competitor apps, and UPI handlers.",
       "default": true,
@@ -312,7 +312,7 @@
     {
       "name": "Disable CRED Protect",
       "description": "Suppresses CRED Protect consent prompts before they open, forces CP consent shown status to true, strips card CP nudge banners, and blocks gmail.readonly OAuth with clean cancellation callbacks.",
-      "default": false,
+      "default": true,
       "dependencies": [
         "ResourcePatch",
         "RawResourcePatch"
@@ -430,7 +430,7 @@
     {
       "name": "Disable Spying & Security Checks",
       "description": "Removes other app querying & root checks, for NFC support check the our readme file.",
-      "default": false,
+      "default": true,
       "dependencies": [
         "ResourcePatch"
       ],
@@ -501,23 +501,37 @@
     },
     {
       "name": "Disable ads",
-      "description": "Removes all AdMob ads (banner, interstitial, rewarded, rewarded interstitial, app open) by intercepting the Corona SDK AdMob plugin bridge before any ad is initialised, loaded, or shown.",
+      "description": "Removes ads, promotional banners, and sponsored notice cards.",
       "default": true,
       "dependencies": [],
       "compatiblePackages": [
         {
-          "packageName": "com.orange.coloring.learn.kids",
-          "name": "Coloring and Learn",
-          "description": null,
+          "packageName": "com.mygate.user",
+          "name": "MyGate",
+          "description": "MyGate Community & Security App",
           "apkFileType": "XAPK",
-          "appIconColor": "#FF6B35",
+          "appIconColor": "#00A0E3",
           "signatures": null,
           "targets": [
             {
-              "version": "2.28",
+              "version": "7.37.0",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 23,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": "7.38.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": "7.43.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -1317,7 +1331,7 @@
     {
       "name": "Spoof Contacts",
       "description": "Returns spoofed contacts to CRED even when Contacts permission is granted, so flows requiring contacts keep working without exposing your real address book.",
-      "default": false,
+      "default": true,
       "dependencies": [],
       "compatiblePackages": [
         {
@@ -1467,41 +1481,8 @@
       "options": []
     },
     {
-      "name": "Unlock Premium Plan",
-      "description": "Enables premium resident status and removes promotional banners.",
-      "default": true,
-      "dependencies": [],
-      "compatiblePackages": [
-        {
-          "packageName": "com.mygate.user",
-          "name": "MyGate",
-          "description": "MyGate Community & Security App",
-          "apkFileType": "XAPK",
-          "appIconColor": "#00A0E3",
-          "signatures": null,
-          "targets": [
-            {
-              "version": "7.37.0",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 24,
-              "description": null
-            },
-            {
-              "version": "7.38.2",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 24,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Unlock ad-free",
-      "description": "Hooks CoronaRuntime.onWillLoadMain() to execute a Lua bootstrap script that stubs in-app purchases (Tienda.ProductoComprado returning 'S'), hides promo/ad UI buttons, and stubs libads.",
+      "description": "Unlocks the ad-free experience and hides promo and ad buttons.",
       "default": true,
       "dependencies": [],
       "compatiblePackages": [
@@ -1514,7 +1495,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "2.28",
+              "version": null,
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 23,

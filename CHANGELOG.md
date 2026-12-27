@@ -1,3 +1,13 @@
+## [1.15.0-dev.1](https://github.com/WZSE/aapam-patches/compare/v1.14.0...v1.15.0-dev.1) (2026-12-27)
+
+### ✨ New Features
+
+* **cheq:** open dashboard by default instead of card application tab ([ae5a62a](https://github.com/WZSE/aapam-patches/commit/ae5a62a20433303ea2a2b8d8c5a7d285cd9fdfc9))
+
+### 🔧 Improvements
+
+* **mygate:** consolidate premium and ad blocking patches ([d5dbf0b](https://github.com/WZSE/aapam-patches/commit/d5dbf0b9001b7ec5b234fa1f95069cc8754c2109))
+
 ## [1.14.0](https://github.com/WZSE/aapam-patches/compare/v1.13.0...v1.14.0) (2026-12-27)
 
 ### 🐛 Bug Fixes
