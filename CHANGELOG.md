@@ -1,3 +1,14 @@
+## [1.15.0-dev.2](https://github.com/WZSE/aapam-patches/compare/v1.15.0-dev.1...v1.15.0-dev.2) (2026-12-27)
+
+### ✨ New Features
+
+* **jiohotstar:** add auto-mute live ads patch ([39a3444](https://github.com/WZSE/aapam-patches/commit/39a3444c51e033c4e7650c7fccd5a64329e71307))
+* **jiohotstar:** add enable logs patch ([371ca8b](https://github.com/WZSE/aapam-patches/commit/371ca8b8e623f2d0ab8faf04bcc2cd4615f116b5))
+* **jiohotstar:** add hide live ad tabs patch ([15c0c4d](https://github.com/WZSE/aapam-patches/commit/15c0c4d2bf4ca3316776a059b55f38585055530e))
+* **jiohotstar:** add hide live brand badge patch ([c933930](https://github.com/WZSE/aapam-patches/commit/c9339309182296d2835e73d209f5427ba3a584ff))
+* **jiohotstar:** add hide live view counter patch ([5cc669d](https://github.com/WZSE/aapam-patches/commit/5cc669de33fd0a3ba2a1a0c8f1c1d4817f62cefe))
+* **jiohotstar:** add remove ads patch ([c5b467c](https://github.com/WZSE/aapam-patches/commit/c5b467c3904b8b6a04b8d2f7c39c9bbb04e2f768))
+
 ## [1.15.0-dev.1](https://github.com/WZSE/aapam-patches/compare/v1.14.0...v1.15.0-dev.1) (2026-12-27)
 
 ### ✨ New Features
