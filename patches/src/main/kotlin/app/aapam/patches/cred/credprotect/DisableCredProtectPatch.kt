@@ -148,7 +148,7 @@ val disableCredProtectPatch = bytecodePatch(
     name = "Disable CRED Protect",
     description = "Suppresses CRED Protect consent prompts before they open, forces CP consent shown " +
         "status to true, strips card CP nudge banners, and blocks gmail.readonly OAuth with clean cancellation callbacks.",
-    default = false,
+    default = true,
 ) {
     compatibleWith(Constants.COMPATIBILITY_CRED)
     dependsOn(manifestFixPatch, disableCredProtectResourcePatch)

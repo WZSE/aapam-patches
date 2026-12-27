@@ -25,7 +25,7 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 val credPatch = bytecodePatch(
     name = "Disable Spying & Security Checks",
     description = "Removes other app querying & root checks, for NFC support check the our readme file.",
-    default = false,
+    default = true,
 ) {
     compatibleWith(Constants.COMPATIBILITY_CRED)
     dependsOn(manifestFixPatch)

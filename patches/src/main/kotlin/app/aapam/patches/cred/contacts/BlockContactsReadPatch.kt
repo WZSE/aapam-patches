@@ -48,7 +48,7 @@ private fun escapeSmaliString(value: String): String =
 val blockContactsReadPatch = bytecodePatch(
     name = "Spoof Contacts",
     description = "Returns spoofed contacts to CRED even when Contacts permission is granted, so flows requiring contacts keep working without exposing your real address book.",
-    default = false,
+    default = true,
 ) {
     compatibleWith(Constants.COMPATIBILITY_CRED)
 
