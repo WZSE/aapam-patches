@@ -1,17 +1,21 @@
 package app.aapam.patches.hotstar.misc
 
 import app.aapam.patches.hotstar.shared.Constants
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.p0Register
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction35c
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
+import com.android.tools.smali.dexlib2.immutable.reference.ImmutableMethodReference
 
 private const val HOTSTAR_APP_TYPE = "Lcom/hotstar/App;"
 private const val HELP_SETTINGS_FRAGMENT_TYPE =
@@ -33,9 +37,18 @@ val helpSettingsMenuPatch = patch(
         val appOnCreate = appClass.methods.firstOrNull {
             it.name == "onCreate" && it.parameterTypes.isEmpty() && it.returnType == "V"
         } ?: error("onCreate() not found in $HOTSTAR_APP_TYPE")
-        appOnCreate.addInstructions(
+        appOnCreate.addInstruction(
             0,
-            "invoke-static { p0 }, $AAPAM_SETTINGS_TYPE->init(Landroid/content/Context;)V",
+            BuilderInstruction35c(
+                Opcode.INVOKE_STATIC,
+                1,
+                appOnCreate.p0Register,
+                0,
+                0,
+                0,
+                0,
+                ImmutableMethodReference(AAPAM_SETTINGS_TYPE, "init", listOf("Landroid/content/Context;"), "V"),
+            ),
         )
 
         val fragmentClass = mutableClassDefBy(HELP_SETTINGS_FRAGMENT_TYPE)
@@ -45,9 +58,23 @@ val helpSettingsMenuPatch = patch(
         } ?: error("onViewCreated(View, Bundle) not found in $HELP_SETTINGS_FRAGMENT_TYPE")
 
         // Insert at method entry because p1 is overwritten with Ld1/s later in u0().
-        onViewCreated.addInstructions(
+        onViewCreated.addInstruction(
             0,
-            "invoke-static { p1 }, $HOTSTAR_SETTINGS_DIALOG_TYPE->attachHelpSettingsButton(Landroid/view/View;)V",
+            BuilderInstruction35c(
+                Opcode.INVOKE_STATIC,
+                1,
+                onViewCreated.p0Register + 1,
+                0,
+                0,
+                0,
+                0,
+                ImmutableMethodReference(
+                    HOTSTAR_SETTINGS_DIALOG_TYPE,
+                    "attachHelpSettingsButton",
+                    listOf("Landroid/view/View;"),
+                    "V",
+                ),
+            ),
         )
 
         // HelpAndSettingsPageFragment registers a global focus observer (Function1<Object, Unit>)
@@ -95,11 +122,25 @@ val helpSettingsMenuPatch = patch(
             insns[idx].opcode == Opcode.CHECK_CAST &&
                 ((insns[idx] as? ReferenceInstruction)?.reference as? TypeReference)?.type == "Landroid/view/View;"
         } ?: error("View check-cast not found between fragment cast and requestFocus()")
-        val viewReg = (insns[viewCastIndex] as com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction).registerA
+        val viewReg = (insns[viewCastIndex] as OneRegisterInstruction).registerA
 
         invokeMethod.replaceInstruction(
             reqFocusIndex,
-            "invoke-static { v$targetReg, v$viewReg }, $HOTSTAR_SETTINGS_DIALOG_TYPE->requestFocusUnlessExtended(Landroid/view/View;Ljava/lang/Object;)V",
+            BuilderInstruction35c(
+                Opcode.INVOKE_STATIC,
+                2,
+                targetReg,
+                viewReg,
+                0,
+                0,
+                0,
+                ImmutableMethodReference(
+                    HOTSTAR_SETTINGS_DIALOG_TYPE,
+                    "requestFocusUnlessExtended",
+                    listOf("Landroid/view/View;", "Ljava/lang/Object;"),
+                    "V",
+                ),
+            ),
         )
     }
 }

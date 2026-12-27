@@ -1,9 +1,9 @@
 package app.aapam.patches.hotstar.misc
 
 import app.aapam.patches.hotstar.shared.Constants
-import app.aapam.patches.util.returnEarly
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
 
 private const val HEADER_SPOOF_HELPER_TYPE = "Lapp/aapam/extension/hotstar/HeaderSpoofHelper;"
 
