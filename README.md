@@ -22,14 +22,14 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.15.0-dev.3](https://github.com/WZSE/aapam-patches/releases/tag/v1.15.0-dev.3)** · `dev` · 41 patches across 13 apps
+> **[v1.15.0-dev.4](https://github.com/WZSE/aapam-patches/releases/tag/v1.15.0-dev.4)** · `dev` · 41 patches across 13 apps
 
 | App | Supported Versions | Patches |
 | :--- | :--- | :---: |
 | **JioHotstar** | `26.11.23.1`, `26.12.07.0`, `26.12.07.1` | 12 |
 | **Telegram** | `12.8.3`, `12.10.1` | 1 |
 | **SonyLIV Android TV** | `6.23.1`, `6.29.13` | 5 |
-| **Prime Video Android TV** | `6.23.23+v15.5.0.70-armv7a`, `6.24.5+v16.0.0.231-allAbis`, `6.24.8+v16.0.0.361-allAbis` | 7 |
+| **Prime Video Android TV** | `6.23.23+v15.5.0.70-armv7a`, `6.24.15+v16.0.1.422-allAbis`, `6.24.8+v16.0.0.361-allAbis`, `6.24.5+v16.0.0.231-allAbis` | 7 |
 | **CheQ** | `5.2.9` | 2 |
 | **INDmoney** | `9.9.92` | 2 |
 | **CRED** | `6.2.4.228`, `6.2.1.214`, `6.1.9.205`, `6.1.6.170`, `6.1.4.157`, `6.1.2.144` | 3 |
@@ -86,7 +86,7 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 </details>
 
 <details open>
-<summary><b>Prime Video Android TV</b> — 7 patches (3 versions)</summary>
+<summary><b>Prime Video Android TV</b> — 7 patches (4 versions)</summary>
 <br>
 
 > **6.23.23+v15.5.0.70-armv7a:** Special thanks to the original author ajstrick81 for the baseline implementation of these patches.

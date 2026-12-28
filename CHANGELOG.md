@@ -1,3 +1,9 @@
+## [1.15.0-dev.4](https://github.com/WZSE/aapam-patches/compare/v1.15.0-dev.3...v1.15.0-dev.4) (2026-12-28)
+
+### ✨ New Features
+
+* **primevideo:** block pause screen ads ([e27d6a8](https://github.com/WZSE/aapam-patches/commit/e27d6a8526f609086b523815d0ab22b247d8040c))
+
 ## [1.15.0-dev.3](https://github.com/WZSE/aapam-patches/compare/v1.15.0-dev.2...v1.15.0-dev.3) (2026-12-27)
 
 ### ✨ New Features

@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.15.0-dev.3",
+  "version": "1.15.0-dev.4",
   "patches": [
     {
       "name": "Aapam Extended Settings",
@@ -225,7 +225,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "6.24.5+v16.0.0.231-allAbis",
+              "version": "6.24.15+v16.0.1.422-allAbis",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -233,6 +233,13 @@
             },
             {
               "version": "6.24.8+v16.0.0.361-allAbis",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "6.24.5+v16.0.0.231-allAbis",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -260,14 +267,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "6.23.23+v15.5.0.70-armv7a",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Special thanks to the original author ajstrick81 for the baseline implementation of these patches."
-            },
-            {
-              "version": "6.24.5+v16.0.0.231-allAbis",
+              "version": "6.24.15+v16.0.1.422-allAbis",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -279,6 +279,20 @@
               "isExperimental": false,
               "minSdk": null,
               "description": null
+            },
+            {
+              "version": "6.24.5+v16.0.0.231-allAbis",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "6.23.23+v15.5.0.70-armv7a",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "Special thanks to the original author ajstrick81 for the baseline implementation of these patches."
             }
           ]
         }
@@ -363,8 +377,8 @@
       "category": null,
       "default": true,
       "dependencies": [
-        "ResourcePatch",
-        "RawResourcePatch"
+        "Patch",
+        "Patch"
       ],
       "compatiblePackages": [
         {
@@ -485,7 +499,7 @@
       "category": null,
       "default": true,
       "dependencies": [
-        "ResourcePatch"
+        "Patch"
       ],
       "compatiblePackages": [
         {
@@ -723,14 +737,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "6.23.23+v15.5.0.70-armv7a",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Special thanks to the original author ajstrick81 for the baseline implementation of these patches."
-            },
-            {
-              "version": "6.24.5+v16.0.0.231-allAbis",
+              "version": "6.24.15+v16.0.1.422-allAbis",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -742,6 +749,20 @@
               "isExperimental": false,
               "minSdk": null,
               "description": null
+            },
+            {
+              "version": "6.24.5+v16.0.0.231-allAbis",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "6.23.23+v15.5.0.70-armv7a",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "Special thanks to the original author ajstrick81 for the baseline implementation of these patches."
             }
           ]
         }
@@ -791,7 +812,7 @@
       "category": null,
       "default": true,
       "dependencies": [
-        "ResourcePatch"
+        "Patch"
       ],
       "compatiblePackages": [
         {
@@ -1262,8 +1283,8 @@
       "category": null,
       "default": true,
       "dependencies": [
-        "ResourcePatch",
-        "BytecodePatch"
+        "Patch",
+        "Patch"
       ],
       "compatiblePackages": [
         {
@@ -1293,8 +1314,8 @@
       "category": null,
       "default": true,
       "dependencies": [
-        "ResourcePatch",
-        "BytecodePatch"
+        "Patch",
+        "Patch"
       ],
       "compatiblePackages": [
         {
@@ -1307,7 +1328,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "6.24.5+v16.0.0.231-allAbis",
+              "version": "6.24.15+v16.0.1.422-allAbis",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -1315,6 +1336,13 @@
             },
             {
               "version": "6.24.8+v16.0.0.361-allAbis",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "6.24.5+v16.0.0.231-allAbis",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -1379,14 +1407,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "6.23.23+v15.5.0.70-armv7a",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Special thanks to the original author ajstrick81 for the baseline implementation of these patches."
-            },
-            {
-              "version": "6.24.5+v16.0.0.231-allAbis",
+              "version": "6.24.15+v16.0.1.422-allAbis",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -1398,6 +1419,20 @@
               "isExperimental": false,
               "minSdk": null,
               "description": null
+            },
+            {
+              "version": "6.24.5+v16.0.0.231-allAbis",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "6.23.23+v15.5.0.70-armv7a",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "Special thanks to the original author ajstrick81 for the baseline implementation of these patches."
             }
           ]
         }
@@ -1458,14 +1493,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "6.23.23+v15.5.0.70-armv7a",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Special thanks to the original author ajstrick81 for the baseline implementation of these patches."
-            },
-            {
-              "version": "6.24.5+v16.0.0.231-allAbis",
+              "version": "6.24.15+v16.0.1.422-allAbis",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -1477,6 +1505,20 @@
               "isExperimental": false,
               "minSdk": null,
               "description": null
+            },
+            {
+              "version": "6.24.5+v16.0.0.231-allAbis",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "6.23.23+v15.5.0.70-armv7a",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "Special thanks to the original author ajstrick81 for the baseline implementation of these patches."
             }
           ]
         }
@@ -1556,7 +1598,7 @@
       "category": null,
       "default": true,
       "dependencies": [
-        "BytecodePatch"
+        "Patch"
       ],
       "compatiblePackages": [
         {
