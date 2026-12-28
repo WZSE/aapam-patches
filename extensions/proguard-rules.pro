@@ -28,3 +28,9 @@
     public *;
     public static *;
 }
+
+-dontobfuscate
+
+-keep class app.aapam.extension.terabox.** {
+    *;
+}
