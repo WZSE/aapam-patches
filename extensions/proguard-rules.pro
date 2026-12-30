@@ -34,3 +34,7 @@
 -keep class app.aapam.extension.terabox.** {
     *;
 }
+
+-keep class app.aapam.extension.sunnxt.** {
+    *;
+}
