@@ -38,3 +38,7 @@
 -keep class app.aapam.extension.sunnxt.** {
     *;
 }
+
+-keep class app.aapam.extension.idfc.** {
+    *;
+}
