@@ -1,7 +1,7 @@
 {
-  "created_at": "2027-01-01T13:46:18",
-  "description": "## [1.16.0](https://github.com/WZSE/aapam-patches/compare/v1.15.0...v1.16.0) (2027-01-01)\n\n### ✨ New Features\n\n* **sunnxt:** add auto-mute live ads patch ([d2e152c](https://github.com/WZSE/aapam-patches/commit/d2e152c0fcfa3a80e9d8e4a1b9ee203dd8031dab))\n* **sunnxt:** add auto-skip ad breaks patch ([5e53a0c](https://github.com/WZSE/aapam-patches/commit/5e53a0c936088924004886bb5eddbd0e603eb50c))\n* **terabox:** add bypass save limit patch ([8706094](https://github.com/WZSE/aapam-patches/commit/8706094a5efa476bc031ac494dc97336e64fa411))",
-  "download_url": "https://github.com/WZSE/aapam-patches/releases/download/v1.16.0/patches-1.16.0.mpp",
+  "created_at": "2027-01-02T09:40:47",
+  "description": "## [1.17.0-dev.1](https://github.com/WZSE/aapam-patches/compare/v1.16.0...v1.17.0-dev.1) (2027-01-02)\n\n### ✨ New Features\n\n* **idfc:** add allow screenshots patch ([5d97288](https://github.com/WZSE/aapam-patches/commit/5d97288a4a140785b32cca7b6d7ceb75254c3cce))\n* **idfc:** add hide savings account promo popup patch ([048d063](https://github.com/WZSE/aapam-patches/commit/048d06338cc04b4d9449a75b09281f541e13439d))\n* **idfc:** suppress security lockout, analytics, and app fingerprinting ([9d79448](https://github.com/WZSE/aapam-patches/commit/9d794489e63c874726c9da8f6e1df5203ba08cbe))",
+  "download_url": "https://github.com/WZSE/aapam-patches/releases/download/v1.17.0-dev.1/patches-1.17.0-dev.1.mpp",
   "signature_download_url": "",
-  "version": "1.16.0"
+  "version": "1.17.0-dev.1"
 }

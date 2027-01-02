@@ -1,3 +1,11 @@
+## [1.17.0-dev.1](https://github.com/WZSE/aapam-patches/compare/v1.16.0...v1.17.0-dev.1) (2027-01-02)
+
+### ✨ New Features
+
+* **idfc:** add allow screenshots patch ([5d97288](https://github.com/WZSE/aapam-patches/commit/5d97288a4a140785b32cca7b6d7ceb75254c3cce))
+* **idfc:** add hide savings account promo popup patch ([048d063](https://github.com/WZSE/aapam-patches/commit/048d06338cc04b4d9449a75b09281f541e13439d))
+* **idfc:** suppress security lockout, analytics, and app fingerprinting ([9d79448](https://github.com/WZSE/aapam-patches/commit/9d794489e63c874726c9da8f6e1df5203ba08cbe))
+
 ## [1.16.0](https://github.com/WZSE/aapam-patches/compare/v1.15.0...v1.16.0) (2027-01-01)
 
 ### ✨ New Features

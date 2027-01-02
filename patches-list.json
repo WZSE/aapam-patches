@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.16.0",
+  "version": "1.17.0-dev.1",
   "patches": [
     {
       "name": "Aapam Extended Settings",
@@ -33,6 +33,34 @@
               "isExperimental": false,
               "minSdk": 21,
               "description": "Android TV"
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Allow screenshots",
+      "description": "Removes FLAG_SECURE from IDFC app windows and modals so screenshots and screen recording work.",
+      "category": null,
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.idfcfirstbank.optimus",
+          "name": "IDFC FIRST Bank",
+          "description": "IDFC FIRST Bank Mobile Banking",
+          "apkFileType": "APKS",
+          "formFactor": "MOBILE",
+          "appIconColor": "#9C1D26",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "2.80",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
             }
           ]
         }
@@ -813,6 +841,34 @@
       "options": []
     },
     {
+      "name": "Disable analytics & tracking",
+      "description": "Disables AppsFlyer attribution and CleverTap event/profile tracking without affecting banking features.",
+      "category": null,
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.idfcfirstbank.optimus",
+          "name": "IDFC FIRST Bank",
+          "description": "IDFC FIRST Bank Mobile Banking",
+          "apkFileType": "APKS",
+          "formFactor": "MOBILE",
+          "appIconColor": "#9C1D26",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "2.80",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Disable auto-updates",
       "description": "Prevents Google Play Store from automatically replacing the patched APK with the official unpatched version.",
       "category": null,
@@ -1162,6 +1218,62 @@
               "isExperimental": false,
               "minSdk": 21,
               "description": "Android TV"
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Savings Account promo popup",
+      "description": "Blocks the recurring OneClickSA / SeamlessSA Savings Account promotional Flutter popup.",
+      "category": null,
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.idfcfirstbank.optimus",
+          "name": "IDFC FIRST Bank",
+          "description": "IDFC FIRST Bank Mobile Banking",
+          "apkFileType": "APKS",
+          "formFactor": "MOBILE",
+          "appIconColor": "#9C1D26",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "2.80",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide installed apps from fingerprinting",
+      "description": "Filters PackageManager.getInstalledApplications so fingerprinting SDKs only see standard Android/Google apps and IDFC itself.",
+      "category": null,
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.idfcfirstbank.optimus",
+          "name": "IDFC FIRST Bank",
+          "description": "IDFC FIRST Bank Mobile Banking",
+          "apkFileType": "APKS",
+          "formFactor": "MOBILE",
+          "appIconColor": "#9C1D26",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "2.80",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
             }
           ]
         }
@@ -1837,6 +1949,34 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Suppress security lockout",
+      "description": "Prevents Talsec RASP checks from closing the app on rooted or modified devices.",
+      "category": null,
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.idfcfirstbank.optimus",
+          "name": "IDFC FIRST Bank",
+          "description": "IDFC FIRST Bank Mobile Banking",
+          "apkFileType": "APKS",
+          "formFactor": "MOBILE",
+          "appIconColor": "#9C1D26",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "2.80",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
               "description": null
             }
           ]

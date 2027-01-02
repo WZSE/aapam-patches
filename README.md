@@ -22,11 +22,12 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.16.0](https://github.com/WZSE/aapam-patches/releases/tag/v1.16.0)** · `main` · 44 patches across 15 apps
+> **[v1.17.0-dev.1](https://github.com/WZSE/aapam-patches/releases/tag/v1.17.0-dev.1)** · `dev` · 49 patches across 16 apps
 
 | App | Supported Versions | Patches |
 | :--- | :--- | :---: |
 | **JioHotstar** | `26.11.23.1`, `26.12.07.0`, `26.12.07.1` | 12 |
+| **IDFC FIRST Bank** | `2.80` | 5 |
 | **Telegram** | `12.8.3`, `12.10.1` | 1 |
 | **SonyLIV Android TV** | `6.23.1`, `6.29.13` | 5 |
 | **Sun NXT** | `5.1.21` | 2 |
@@ -64,6 +65,20 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 | **Multi account support** | Lets you save and switch between multiple accounts inside Aapam Settings. | `26.11.23.1`, `26.12.07.0` |
 | **Pretend as Mobile App** | Makes the Android TV app appear as the mobile app during playback so mobile-only plans work on TV. | `26.11.23.1`, `26.12.07.0` |
 | **Remove ads** | Removes video, live-match, and home-screen banner ads. | All |
+
+</details>
+
+<details open>
+<summary><b>IDFC FIRST Bank</b> — 5 patches (<code>2.80</code>)</summary>
+<br>
+
+| Patch | Description |
+| :--- | :--- |
+| **Allow screenshots** | Removes FLAG_SECURE from IDFC app windows and modals so screenshots and screen recording work. |
+| **Disable analytics & tracking** | Disables AppsFlyer attribution and CleverTap event/profile tracking without affecting banking features. |
+| **Hide installed apps from fingerprinting** | Filters PackageManager.getInstalledApplications so fingerprinting SDKs only see standard Android/Google apps and IDFC itself. |
+| **Hide Savings Account promo popup** | Blocks the recurring OneClickSA / SeamlessSA Savings Account promotional Flutter popup. |
+| **Suppress security lockout** | Prevents Talsec RASP checks from closing the app on rooted or modified devices. |
 
 </details>
 
