@@ -1,7 +1,7 @@
 {
-  "created_at": "2027-01-02T09:40:47",
-  "description": "## [1.17.0-dev.1](https://github.com/WZSE/aapam-patches/compare/v1.16.0...v1.17.0-dev.1) (2027-01-02)\n\n### ✨ New Features\n\n* **idfc:** add allow screenshots patch ([5d97288](https://github.com/WZSE/aapam-patches/commit/5d97288a4a140785b32cca7b6d7ceb75254c3cce))\n* **idfc:** add hide savings account promo popup patch ([048d063](https://github.com/WZSE/aapam-patches/commit/048d06338cc04b4d9449a75b09281f541e13439d))\n* **idfc:** suppress security lockout, analytics, and app fingerprinting ([9d79448](https://github.com/WZSE/aapam-patches/commit/9d794489e63c874726c9da8f6e1df5203ba08cbe))",
-  "download_url": "https://github.com/WZSE/aapam-patches/releases/download/v1.17.0-dev.1/patches-1.17.0-dev.1.mpp",
+  "created_at": "2027-01-02T12:11:58",
+  "description": "## [1.17.0-dev.2](https://github.com/WZSE/aapam-patches/compare/v1.17.0-dev.1...v1.17.0-dev.2) (2027-01-02)\n\n### ✨ New Features\n\n* **simpleclock:** add Disable analytics and Unlock premium patches ([49b7aa9](https://github.com/WZSE/aapam-patches/commit/49b7aa9a6f69adbd39c67a04604cf23f0b079e42))",
+  "download_url": "https://github.com/WZSE/aapam-patches/releases/download/v1.17.0-dev.2/patches-1.17.0-dev.2.mpp",
   "signature_download_url": "",
-  "version": "1.17.0-dev.1"
+  "version": "1.17.0-dev.2"
 }

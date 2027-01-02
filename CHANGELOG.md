@@ -1,3 +1,9 @@
+## [1.17.0-dev.2](https://github.com/WZSE/aapam-patches/compare/v1.17.0-dev.1...v1.17.0-dev.2) (2027-01-02)
+
+### ✨ New Features
+
+* **simpleclock:** add Disable analytics and Unlock premium patches ([49b7aa9](https://github.com/WZSE/aapam-patches/commit/49b7aa9a6f69adbd39c67a04604cf23f0b079e42))
+
 ## [1.17.0-dev.1](https://github.com/WZSE/aapam-patches/compare/v1.16.0...v1.17.0-dev.1) (2027-01-02)
 
 ### ✨ New Features

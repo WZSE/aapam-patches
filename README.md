@@ -22,7 +22,7 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.17.0-dev.1](https://github.com/WZSE/aapam-patches/releases/tag/v1.17.0-dev.1)** · `dev` · 49 patches across 16 apps
+> **[v1.17.0-dev.2](https://github.com/WZSE/aapam-patches/releases/tag/v1.17.0-dev.2)** · `dev` · 51 patches across 17 apps
 
 | App | Supported Versions | Patches |
 | :--- | :--- | :---: |
@@ -39,6 +39,7 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 | **MyGate** | `7.37.0`, `7.38.2`, `7.43.0` | 1 |
 | **True Phone Dialer & Contacts** | `2.0.24` | 1 |
 | **ZEE5 Android TV** | `5.83.2`, `5.92.4` | 3 |
+| **Simple Clock** | `1.5.5.9` | 2 |
 | **Airtel Xstream Play (Android TV)** | `1.43.0` | 2 |
 | **Monect PC Link TV** | `8.3.4` | 1 |
 | **Coloring and Learn** | Any | 1 |
@@ -208,6 +209,17 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 | **Disable ads** | Removes Google IMA ad insertion (client-side and server-side DAI) from the ZEE5 player. The media source factory is returned DRM-configured but with ad-insertion components never attached, so content and DRM playback are unaffected. | All |
 | **Disable analytics** | Disables third-party analytics (CleverTap, Firebase, Mixpanel, and videoanalytics) by short-circuiting central event dispatch and preventing CleverTap and Firebase Analytics SDKs from initializing. No tracking data or advertising ID (GAID) is sent. | All |
 | **Fix Next Episode timing** | Delays the Up Next / Next Episode overlay so it only appears during the last 10 seconds of an episode, preventing bad end-credit markers or UP_NEXT_TIMER_MILLI values from showing the button early, stealing remote focus, and auto-skipping episodes. | `5.92.4` |
+
+</details>
+
+<details open>
+<summary><b>Simple Clock</b> — 2 patches (<code>1.5.5.9</code>)</summary>
+<br>
+
+| Patch | Description |
+| :--- | :--- |
+| **Disable analytics** | Disables Firebase Analytics, Crashlytics, Firebase Sessions, advertising ID collection, measurement services, and RevenueCat diagnostics. |
+| **Unlock premium** | Enables all local premium entitlement gates in Simple Clock. |
 
 </details>
 
